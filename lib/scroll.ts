@@ -10,6 +10,7 @@ export const getLenis = () => lenis;
 export function scrollToId(id: string) {
   const el = document.getElementById(id);
   if (!el) return;
-  if (lenis) lenis.scrollTo(el, { duration: 1.1 });
+  const bar = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+  if (lenis) lenis.scrollTo(el, { duration: 1.1, offset: -(bar + 8) });
   else el.scrollIntoView();
 }

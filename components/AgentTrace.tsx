@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { usePrefersReducedMotion } from "@/lib/hooks";
+import { useCompact, usePrefersReducedMotion } from "@/lib/hooks";
 import { AGENTS, HubOfficeScene, PEN_END, PEN_START, type HubScene } from "./HubOffice";
 
 const steps = [
@@ -28,8 +28,9 @@ const PHASES: Phase[] = [
   { k: "cheer" },
 ];
 
-export default function AgentTrace() {
+export default function AgentTrace({ head, foot }: { head?: React.ReactNode; foot?: React.ReactNode }) {
   const reduced = usePrefersReducedMotion();
+  const compact = useCompact();
   const [phase, setPhase] = useState(-1);
   const [typed, setTyped] = useState(0);
   const [elapsed, setElapsed] = useState(0);
@@ -198,9 +199,16 @@ export default function AgentTrace() {
   };
   const stepsDone = phase < 0 ? 0 : finished ? steps.length : cur && (cur.k === "cmd" || cur.k === "reply") ? cur.step + 1 : cur?.k === "walk" ? 0 : steps.length;
 
+  const caption = scene.reply
+    ? { who: scene.replyFrom != null ? AGENTS[scene.replyFrom].name : "", text: scene.reply, accent: false }
+    : scene.bubble
+      ? { who: "you", text: scene.bubble, accent: true }
+      : null;
+
   return (
-    <div className="border border-line bg-panel">
-      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+    <div className="flex h-full flex-col">
+      {head}
+      <div className="flex items-center justify-between gap-3 border-y border-line px-4 py-2">
         <span className="flex min-w-0 items-center gap-2 font-mono text-xs text-muted">
           <span
             aria-hidden
@@ -210,7 +218,7 @@ export default function AgentTrace() {
             puffle-hub <span className="text-accent">▸</span> office
           </span>
         </span>
-        <span aria-hidden className="ml-auto shrink-0 font-mono text-[10px] tabular-nums text-muted sm:text-xs">
+        <span aria-hidden className="ml-auto hidden shrink-0 font-mono text-[10px] tabular-nums text-muted sm:inline sm:text-xs">
           steps <span className="text-fg">{stepsDone}/{steps.length}</span> · <span className="text-fg">{(elapsed / 1000).toFixed(1)}s</span>
         </span>
         <button
@@ -224,43 +232,47 @@ export default function AgentTrace() {
             setPhase(0);
           }}
           disabled={running}
-          className="min-h-10 shrink-0 border border-accent px-3 py-1.5 font-mono text-xs text-accent transition-colors hover:bg-accent hover:text-bg disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-accent"
+          className="min-h-9 shrink-0 border border-accent px-3 py-1 font-mono text-xs text-accent transition-colors hover:bg-accent hover:text-bg disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-accent"
         >
           {running ? "running…" : finished ? "↻ replay" : "▶ play"}
         </button>
       </div>
 
-      <div className="border-b border-line bg-[#04070b]">
-        <HubOfficeScene scene={scene} reduced={reduced} onSelect={(i) => !running && setSolo(i)} />
-        <p className="px-4 pb-3 font-mono text-[10px] text-muted sm:text-xs">
-          Click an agent to send it a command. Press play to run the whole loop.
-        </p>
+      <div className="bg-[#04070b]">
+        <HubOfficeScene scene={scene} reduced={reduced} hideBubbles={compact} onSelect={(i) => !running && setSolo(i)} />
+        {compact && (
+          <p className="min-h-[2.75rem] border-t border-line px-4 py-2 font-mono text-xs" aria-hidden>
+            {caption ? (
+              <>
+                <span className="text-muted">{caption.who}: </span>
+                <span className={caption.accent ? "text-accent" : "text-fg"}>{caption.text}</span>
+              </>
+            ) : (
+              <span className="text-muted">Tap a creature, or press play.</span>
+            )}
+          </p>
+        )}
       </div>
 
-      <ol className="divide-y divide-line">
+      <ol className="flex flex-wrap items-center gap-x-5 gap-y-1 border-y border-line px-4 py-2 font-mono text-[11px] uppercase tracking-widest" aria-label="Steps">
         {steps.map((s, i) => {
           const st = stepOf(i);
           return (
-            <li
-              key={s.agent}
-              className={`flex gap-3 px-4 py-3 font-mono text-sm ${st === "running" ? "bg-accent/5" : ""}`}
-            >
+            <li key={s.agent} className="flex items-center gap-2">
               <span
                 aria-hidden
-                className={`mt-1.5 h-2 w-2 shrink-0 ${
+                className={`h-1.5 w-1.5 shrink-0 ${
                   st === "done" ? "bg-accent" : st === "running" ? "pulse-run bg-accent" : "border border-muted"
                 }`}
               />
-              <div>
-                <p className="text-xs uppercase tracking-widest text-muted">
-                  <span className={st === "idle" ? "" : "text-accent"}>{s.agent}</span> {s.role}
-                </p>
-                <p className="text-fg/90">{s.log}</p>
-              </div>
+              <span className={st === "idle" ? "text-muted" : "text-accent"}>{s.agent}</span>
+              <span className="sr-only"> {s.role}. {s.log}</span>
             </li>
           );
         })}
+        <li aria-hidden className="ml-auto hidden normal-case tracking-normal text-muted lg:block">click a creature or press play</li>
       </ol>
+      {foot}
     </div>
   );
 }

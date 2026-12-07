@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePrefersReducedMotion } from "@/lib/hooks";
+import { useCompact, usePrefersReducedMotion } from "@/lib/hooks";
 
 const UI = {
   bg: "#04070b",
@@ -513,6 +513,7 @@ function Sprite({
 
 export default function StudeoDesk() {
   const reduced = usePrefersReducedMotion();
+  const compact = useCompact();
   const [i, setI] = useState(0);
   const [phase, setPhase] = useState<"q" | "a" | "hold">("q");
   const [typed, setTyped] = useState(reduced ? EXCHANGES[0].q.length : 0);
@@ -595,9 +596,15 @@ export default function StudeoDesk() {
           <Sprite rows={steamRows} x={SPRITE_X} y={SPRITE_Y} />
         </g>
 
-        <Bubble x={200} y={6} text={qText} label="you" w={280} />
-        {aText && <Bubble x={350} y={58} text={aText} label="claude" accent w={230} />}
+        {!compact && <Bubble x={200} y={6} text={qText} label="you" w={280} />}
+        {!compact && aText && <Bubble x={350} y={58} text={aText} label="claude" accent w={230} />}
       </svg>
+      {compact && (
+        <div className="min-h-[6.5rem] space-y-1.5 border-t border-line px-4 py-2.5 font-mono text-xs leading-relaxed" aria-hidden>
+          <p><span className="text-muted">you: </span><span className="text-fg">{qText}</span></p>
+          {aText && <p><span className="text-accent">claude: </span><span className="text-fg">{aText}</span></p>}
+        </div>
+      )}
     </div>
   );
 }
@@ -623,29 +630,29 @@ function Bubble({
   let cur = "";
   for (const word of words) {
     const next = cur ? `${cur} ${word}` : word;
-    if (next.length > 32) {
+    if (next.length > 30) {
       if (cur) lines.push(cur);
       cur = word;
     } else cur = next;
   }
   if (cur) lines.push(cur);
   if (lines.length === 0) lines.push("");
-  const bw = Math.min(w, Math.max(80, Math.max(...lines.map((l) => l.length)) * 5.1 + pad * 2));
-  const bh = 12 + lines.length * 10;
+  const bw = Math.min(w, Math.max(80, Math.max(...lines.map((l) => l.length)) * 5.6 + pad * 2));
+  const bh = 12 + lines.length * 11;
   const bx = Math.max(4, Math.min(VIEW_W - bw - 4, x - bw / 2));
   return (
     <g>
       <rect x={bx} y={y} width={bw} height={bh} fill={UI.dk} stroke={accent ? UI.acc : UI.line} strokeWidth={1} />
-      <text x={bx + pad} y={y + 10} fill={accent ? UI.acc : UI.mut} style={{ fontFamily: "ui-monospace, monospace", fontSize: 7 }}>
+      <text x={bx + pad} y={y + 10} fill={accent ? UI.acc : UI.mut} style={{ fontFamily: "ui-monospace, monospace", fontSize: 7.5 }}>
         {label}
       </text>
       {lines.map((ln, i) => (
         <text
           key={i}
           x={bx + pad}
-          y={y + 20 + i * 10}
+          y={y + 20 + i * 11}
           fill={UI.fg}
-          style={{ fontFamily: "ui-monospace, monospace", fontSize: 8 }}
+          style={{ fontFamily: "ui-monospace, monospace", fontSize: 9 }}
         >
           {ln}
         </text>

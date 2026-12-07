@@ -14,9 +14,8 @@ export const profile = {
 };
 
 export const about = [
-  "I'm João Paulo Candido, from Maringá, Paraná. I've been hooked on computers since I was six. I'm curious and hands-on: I get ideas off the page quickly, and I use AI tools every day — Claude Code, n8n, MCP — as part of how I work. That's AI-assisted development (Claude Code), used with intent.",
-  "By day I'm a Software Developer Intern at Lughy (DB1 Group), working at a junior level, and a Software Engineering student at UniCesumar (since February 2024, graduating in the second semester of 2027). I write structure and specs before I code, start with an MVP to see if an idea holds, and change course when the data isn't there. My English is advanced — I studied at a bilingual school, Saint Helena. I'm looking for junior software and AI engineering roles, including remote and international ones.",
-  "Puffle Hub is the clearest picture of how I like to build: I took something I loved, inspired by a childhood game, and turned it into a gamified AI office where each character is an agent. Technical work, with a playful touch.",
+  "From Maringá, Paraná. Hooked on computers since I was six. I get ideas off the page fast and use Claude Code, n8n and MCP every day: AI-assisted development (Claude Code), used with intent.",
+  "Intern at Lughy (DB1 Group) at a junior level, and a Software Engineering student at UniCesumar, graduating in the second semester of 2027. I write specs before code and start with an MVP. English: advanced (bilingual school, Saint Helena).",
 ];
 
 export const stats = [
@@ -32,21 +31,14 @@ export type Project = {
   built: string;
   builtTitle?: string;
   stack: string[];
+  summary: string;
+  tags: string[];
   result: string;
   href?: string;
   status?: "mvp" | "in-progress";
 };
 
 export const projects: Project[] = [
-  {
-    id: "3dpe",
-    name: "3dPé",
-    problem: "A real production platform with thousands of users, and one developer to own it end to end.",
-    built:
-      "Sole developer of the full-stack platform: backend, database and frontend (Node.js, Express, Knex, TypeScript, React, PostgreSQL).",
-    stack: ["Node.js", "Express", "Knex", "TypeScript", "React", "PostgreSQL"],
-    result: "3,000+ users.",
-  },
   {
     id: "puffle-hub",
     name: "Puffle Hub",
@@ -55,8 +47,21 @@ export const projects: Project[] = [
     built:
       "A gamified AI office that runs locally, inspired by a childhood game. Each character is an agent: Claude Code as orchestrator, Grok for code review, and Codex as a specialized agent. It has a CLI, MCP so the agents can talk to each other, and design specs.",
     stack: ["Node.js", "MCP", "CLI", "Claude Code", "Grok", "Codex"],
+    summary: "A gamified AI office inspired by a childhood game. Claude Code orchestrates, Grok reviews code, Codex works as a specialized agent.",
+    tags: ["Node.js","MCP","CLI"],
     result: "5k+ views on LinkedIn.",
     href: "https://github.com/candidojoao/puffle-hub",
+  },
+  {
+    id: "3dpe",
+    name: "3dPé",
+    problem: "A real production platform with thousands of users, and one developer to own it end to end.",
+    built:
+      "Sole developer of the full-stack platform: backend, database and frontend (Node.js, Express, Knex, TypeScript, React, PostgreSQL).",
+    stack: ["Node.js", "Express", "Knex", "TypeScript", "React", "PostgreSQL"],
+    summary: "Production platform with 3,000+ users. I'm the sole developer, from backend to frontend.",
+    tags: ["Node.js","TypeScript","React","PostgreSQL"],
+    result: "3,000+ users.",
   },
   {
     id: "iris",
@@ -65,6 +70,8 @@ export const projects: Project[] = [
     built:
       "An AI agent for demand management that I co-built with a colleague at Lughy. It uses n8n and the Claude API, works with Azure DevOps, and notifies Teams.",
     stack: ["n8n", "Claude API", "Azure DevOps", "Microsoft Teams"],
+    summary: "AI agent for demand management, co-built at Lughy. Live in 4 client projects.",
+    tags: ["n8n","Claude API","Azure DevOps","Teams"],
     result: "Live in 4 client projects.",
   },
   {
@@ -75,6 +82,8 @@ export const projects: Project[] = [
     built:
       "An MCP server that connects Claude to Studeo. I kept it read-and-download only, on purpose: it supports studying without having AI do the coursework. It's an MVP, working in Claude Code and Claude Desktop.",
     stack: ["MCP", "Claude Code", "Claude Desktop"],
+    summary: "MCP server that connects Claude to Studeo. Read-and-download only, on purpose.",
+    tags: ["MCP","Claude Code","Claude Desktop"],
     result: "MVP, read-and-download only, by design.",
     status: "mvp",
   },
@@ -87,6 +96,8 @@ export const projects: Project[] = [
       "An AI post-live analysis that reads live-stream chat (YouTube, Twitch, TikTok Shop) and produces a dashboard/CRM to help decide the next live. Event-driven microservices, starting from specs (SDD).",
     builtTitle: "Plan",
     stack: ["Event-driven microservices", "SDD"],
+    summary: "AI post-live analysis of live-stream chat, turned into a dashboard to plan the next live.",
+    tags: ["Event-driven","SDD"],
     result: "In progress, starting from specs.",
     status: "in-progress",
   },
@@ -94,7 +105,6 @@ export const projects: Project[] = [
 
 export const sections = [
   { id: "top", label: "Home" },
-  { id: "trace", label: "Agent trace" },
   { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "about", label: "About" },
@@ -112,22 +122,20 @@ export const experience = [
     role: "Software Developer Intern",
     org: "Lughy (DB1 Group) · junior level",
     bullets: [
-      "Sole developer of 3dPé, a production platform with 3,000+ users (Node.js, Express, Knex, TypeScript, React, PostgreSQL).",
-      "Co-built Íris, an AI agent for demand management (n8n + Claude API, Azure DevOps, Teams), live in 4 client projects.",
+      "Sole developer of 3dPé, a production platform with 3,000+ users.",
+      "Co-built Íris, an AI agent live in 4 client projects.",
     ],
   },
   {
     when: "Feb 2024 — 2nd semester 2027",
     role: "B.Sc. Software Engineering",
     org: "UniCesumar",
-    bullets: ["Started programming in C. Degree expected in the 2nd semester of 2027."],
+    bullets: ["Started programming in C."],
   },
 ];
 
 export const statusFeed = [
   "> status: shipping",
-  "> stack: TypeScript · Node.js · n8n · Claude API · MCP",
-  "> location: Maringá, Brazil (UTC-3)",
   "> currently: intern @ Lughy (DB1 Group)",
   "> looking: junior software & AI roles, remote",
 ];

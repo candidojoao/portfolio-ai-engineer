@@ -298,10 +298,12 @@ export function HubOfficeScene({
   scene,
   reduced,
   onSelect,
+  hideBubbles,
 }: {
   scene: HubScene;
   reduced: boolean;
   onSelect: (i: number) => void;
+  hideBubbles?: boolean;
 }) {
   const [tick, setTick] = useState(0);
   useEffect(() => {
@@ -385,7 +387,7 @@ export function HubOfficeScene({
         />
       ))}
 
-      {scene.bubble && (
+      {!hideBubbles && scene.bubble && (
         <Bubble
           x={scene.bubbleFrom === "penguin" ? scene.penguinX + (PEN_W * PEN_SCALE) / 2 : PET_X[scene.bubbleFrom ?? 0] + (PET_W * PET_SCALE) / 2}
           y={scene.bubbleFrom === "penguin" ? penY + 8 : PET_Y - 4}
@@ -393,7 +395,7 @@ export function HubOfficeScene({
           accent
         />
       )}
-      {scene.reply && scene.replyFrom != null && (
+      {!hideBubbles && scene.reply && scene.replyFrom != null && (
         <Bubble x={PET_X[scene.replyFrom] + (PET_W * PET_SCALE) / 2} y={PET_Y - 4} text={scene.reply} />
       )}
     </svg>

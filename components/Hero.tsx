@@ -6,7 +6,6 @@ import * as m from "framer-motion/m";
 import { profile } from "@/lib/data";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 import { Scramble } from "./Scramble";
-import Counters from "./Counters";
 import Magnetic from "./Magnetic";
 import OpenPalette from "./OpenPalette";
 import LumonPanel from "./LumonPanel";
@@ -56,13 +55,13 @@ export default function Hero() {
   const first = profile.name.replace(/\s+\S+$/, "");
   const last = (profile.name.split(" ").pop() ?? "").toUpperCase();
   return (
-    <section id="top" className="relative isolate px-4 py-14 sm:px-8 lg:px-0 lg:pb-16 lg:pt-20">
+    <section id="top" className="relative isolate flex flex-col justify-center lg:min-h-[calc(100svh-3.5rem)]">
       <HeroField />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 [background:linear-gradient(to_bottom,rgba(6,8,12,.8)_0_65%,transparent)] lg:[background:radial-gradient(ellipse_55%_50%_at_28%_32%,rgba(6,8,12,.8),transparent_75%)]"
+        className="pointer-events-none absolute inset-0 -z-10 [background:linear-gradient(to_bottom,rgba(6,8,12,.8)_0_65%,transparent)] lg:[background:radial-gradient(ellipse_45%_55%_at_26%_45%,rgba(6,8,12,.8),transparent_75%)]"
       />
-      <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-10">
+      <div className="mx-auto grid w-full max-w-[1360px] items-center gap-12 px-4 py-14 sm:px-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-10 lg:px-10 lg:py-12">
         <div className="min-w-0">
           <TypeLine />
           <p className="mt-3 font-mono text-xs uppercase tracking-[0.3em] text-accent">{profile.location}</p>
@@ -82,12 +81,9 @@ export default function Hero() {
           <m.p className="rv mt-5 font-mono text-lg text-fg sm:text-xl" {...fade(base)}>
             {profile.title}
           </m.p>
-          <m.p className="rv mt-4 max-w-xl text-xl text-muted" {...fade(base + 0.12)}>
+          <m.p className="rv mt-4 max-w-xl text-lg text-muted sm:text-xl" {...fade(base + 0.12)}>
             <span className="text-fg">&ldquo;{profile.tagline}&rdquo;</span>
           </m.p>
-          <m.div className="rv mt-10" {...fade(base + 0.24)}>
-            <Counters />
-          </m.div>
           <m.div className="rv mt-8 flex flex-wrap items-center gap-3 font-mono text-sm" {...fade(base + 0.36)}>
             <Magnetic>
               <a href="#projects" className="flex min-h-10 items-center border border-accent bg-accent px-4 py-2 font-bold text-bg transition-colors hover:bg-transparent hover:text-accent">

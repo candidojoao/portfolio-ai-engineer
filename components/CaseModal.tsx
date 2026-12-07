@@ -61,7 +61,9 @@ export default function CaseModal({ p, index, onClose }: { p: Project; index: nu
       <div className="pointer-events-none fixed inset-0 z-[66] grid place-items-center p-3 sm:p-6">
         <m.div
           ref={box}
-          layoutId={`card-${p.id}`}
+          initial={{ opacity: 0, y: 14, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1, transition: { duration: 0.22, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{ opacity: 0, y: 8, scale: 0.98, transition: { duration: 0.14 } }}
           role="dialog"
           aria-modal="true"
           aria-labelledby="case-title"
@@ -71,7 +73,7 @@ export default function CaseModal({ p, index, onClose }: { p: Project; index: nu
           <m.div initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.15 } }} exit={{ opacity: 0, transition: { duration: 0.1 } }}>
             <div className="flex items-start justify-between gap-4">
               <div>
-                <div className="font-mono text-xs text-muted">CASE {String(index + 1).padStart(2, "0")}</div>
+                <div className="font-mono text-xs text-muted">{String(index + 1).padStart(2, "0")}</div>
                 <h3 id="case-title" className="mt-1 font-mono text-2xl font-bold text-fg">
                   {p.name}
                   {p.status === "in-progress" && (

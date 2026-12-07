@@ -58,7 +58,7 @@ function Feed() {
   }, [reduced, inView, L]);
 
   return (
-    <div ref={ref} className="min-h-[5.25rem] space-y-1 px-4 py-2.5 sm:min-h-[8.5rem] sm:space-y-1.5 sm:py-3 font-mono text-xs leading-relaxed sm:text-[13px]" aria-label="Status feed">
+    <div ref={ref} className="min-h-[4.5rem] space-y-1 px-4 py-2.5 sm:min-h-[5.75rem] sm:space-y-1.5 sm:py-3 font-mono text-xs leading-relaxed sm:text-[13px]" aria-label="Status feed">
       {L.map((l, k) => {
         if (compact && k < Math.min(st.i, L.length - 1) - 2) return null;
         const text = k < st.i ? l : k === st.i ? l.slice(0, st.c) : "";
@@ -88,7 +88,7 @@ export default function LumonPanel() {
         </span>
       </div>
 
-      <div className="relative flex justify-center px-5 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-7">
+      <div className="relative flex justify-center px-5 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-6">
         <PhotoPortrait
           priority
           sizes="(min-width: 1024px) 220px, (min-width: 640px) 180px, 150px"

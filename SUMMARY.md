@@ -149,3 +149,14 @@ The office animation was redrawn with larger, original pixel sprites so the pixe
 About / Off the keyboard no longer lists cult films. Severance stays. Music is just "Rock and metal".
 
 The Studeo desk animation was redrawn to match the owner's reference: a lumpy tired yellow smiley leaning toward a chunky 3/4 CRT on a desktop case, mug and wavy steam included. The question loop, read-only Claude replies, bubbles and `prefers-reduced-motion` are unchanged. Idle motion adds wavering steam, drooping/blinking eyes, a sleepy nod and a flickering power LED. The Puffle Hub office is unchanged.
+
+## Pass 10 (UX restructure)
+
+The page went from a long vertical scroll (about 6,500 px at 1440 wide) to five compact sections (about 3,400 px): Hero, Projects, Experience, About, Contact. The left side rail became a sticky top bar so content uses the full width (max 1360 px). The style, colors, fonts, pixel art, cursor interactions, the interactive background, the Puffle Hub office and the Studeo desk are unchanged.
+
+- Hero: name, title, one-line tagline and two buttons on the left; the photo terminal with a 3-line status feed on the right. Stat counters and the tech marquee were removed.
+- Projects: bento grid. Puffle Hub is the featured tile with the office animation, with Studeo MCP beside a compact pipeline tile for the live-stream project, and 3dPé and Íris as small tiles. Each tile has a one-line summary, 3-4 tags and a "details" button that opens the existing dialog with the full problem/built/result text. The separate Agent trace section is gone (it lives in the Puffle Hub tile).
+- Experience: two columns on a horizontal timeline, with a "Daily stack" tag list beside it. Bullets that repeated the project tiles were shortened.
+- About: two columns, short text on the left and the "Off the keyboard" icon grid (now labelled) on the right. The duplicated photo badge was removed.
+- Contact: big title on the left, one line, email and buttons on the right.
+- Mobile stays a single column. On narrow screens the animation speech bubbles move out of the SVG into readable HTML captions.

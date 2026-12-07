@@ -30,42 +30,44 @@ export default function Contact() {
   const btn = "block border border-line px-5 py-3 transition-colors hover:border-accent hover:text-accent";
 
   return (
-    <div ref={ref}>
-      <p className="font-mono text-[clamp(2.1rem,12vw,5.25rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.05em]" aria-label="Let's build something.">
+    <div ref={ref} className="grid items-end gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-14">
+      <p className="font-mono text-[clamp(2.1rem,11vw,4.75rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.05em]" aria-label="Let's build something.">
         <Scramble className="block" text="LET'S BUILD" active={seen} duration={800} />
         <Scramble className="block text-accent" text="SOMETHING." active={seen} delay={200} duration={900} />
       </p>
-      <p className="mt-6 max-w-lg text-lg text-muted">Looking for a junior software or AI engineering role — including remote and international. Email is the fastest way in.</p>
-      <p className="mt-2 font-mono text-sm text-muted">{EMAIL}</p>
+      <div>
+        <p className="max-w-md text-lg text-muted">Open to junior software and AI engineering roles, remote or international.</p>
+        <p className="mt-2 font-mono text-sm text-muted">{EMAIL}</p>
 
-      <div className="relative mt-8 flex flex-wrap items-center gap-3 font-mono text-sm">
-        <Magnetic>
-          <button id="copy-email" type="button" onClick={copy} className="block border border-accent bg-accent px-5 py-3 font-bold text-bg transition-colors hover:bg-transparent hover:text-accent">
-            copy email
-          </button>
-        </Magnetic>
-        <Magnetic>
-          <a className={btn} href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-        </Magnetic>
-        <Magnetic>
-          <a className={btn} href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        </Magnetic>
-        <Magnetic>
-          <a className={btn} href={profile.cv}>CV</a>
-        </Magnetic>
-        <AnimatePresence>
-          {note && (
-            <m.span
-              role="status"
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className="border border-accent/60 bg-[#05070a] px-3 py-1.5 text-xs text-accent"
-            >
-              ▸ {note}
-            </m.span>
-          )}
-        </AnimatePresence>
+        <div className="relative mt-6 flex flex-wrap items-center gap-3 font-mono text-sm">
+          <Magnetic>
+            <button id="copy-email" type="button" onClick={copy} className="block border border-accent bg-accent px-5 py-3 font-bold text-bg transition-colors hover:bg-transparent hover:text-accent">
+              copy email
+            </button>
+          </Magnetic>
+          <Magnetic>
+            <a className={btn} href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          </Magnetic>
+          <Magnetic>
+            <a className={btn} href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </Magnetic>
+          <Magnetic>
+            <a className={btn} href={profile.cv}>CV</a>
+          </Magnetic>
+          <AnimatePresence>
+            {note && (
+              <m.span
+                role="status"
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                className="border border-accent/60 bg-[#05070a] px-3 py-1.5 text-xs text-accent"
+              >
+                ▸ {note}
+              </m.span>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </div>
   );
