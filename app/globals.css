@@ -117,3 +117,10 @@ html.intro-on #intro { display: flex; animation: intro-failsafe 0s 1.6s forwards
 [data-native-cursor] input:focus-visible { outline: none; }
 input, textarea { caret-color: #3b82ff; }
 .skip:focus { transform: none; }
+
+/* compact project tabs on mobile: hide the scrollbar, keep scroll-snap */
+.tabs-scroll { scrollbar-width: none; -ms-overflow-style: none; scroll-snap-type: x mandatory; }
+.tabs-scroll::-webkit-scrollbar { display: none; }
+@media (min-width: 1024px) {
+  .tabs-scroll { scroll-snap-type: none; }
+}

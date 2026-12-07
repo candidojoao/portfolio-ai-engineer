@@ -33,6 +33,8 @@ export type Project = {
   stack: string[];
   summary: string;
   tags: string[];
+  label: string;
+  blurb: string;
   result: string;
   href?: string;
   status?: "mvp" | "in-progress";
@@ -49,6 +51,8 @@ export const projects: Project[] = [
     stack: ["Node.js", "MCP", "CLI", "Claude Code", "Grok", "Codex"],
     summary: "A gamified AI office inspired by a childhood game. Claude Code orchestrates, Grok reviews code, Codex works as a specialized agent.",
     tags: ["Node.js","MCP","CLI"],
+    label: "AI office",
+    blurb: "A gamified AI office inspired by a childhood game.",
     result: "5k+ views on LinkedIn.",
     href: "https://github.com/candidojoao/puffle-hub",
   },
@@ -61,7 +65,24 @@ export const projects: Project[] = [
     stack: ["n8n", "Claude API", "Azure DevOps", "Microsoft Teams"],
     summary: "AI agent for demand management, co-built at Lughy. Live in 4 client projects.",
     tags: ["n8n","Claude API","Azure DevOps","Teams"],
+    label: "AI agent",
+    blurb: "An AI agent for demand management, co-built at Lughy and live in 4 client projects.",
     result: "Live in 4 client projects.",
+  },
+  {
+    id: "studeo-mcp",
+    name: "Studeo MCP server",
+    problem:
+      "UniCesumar's learning platform, Studeo, is where my coursework lives, and an AI assistant shouldn't be able to do that work for me.",
+    built:
+      "An MCP server that connects Claude to Studeo. I kept it read-and-download only, on purpose: it supports studying without having AI do the coursework. It's an MVP, working in Claude Code and Claude Desktop.",
+    stack: ["MCP", "Claude Code", "Claude Desktop"],
+    summary: "MCP server that connects Claude to Studeo. Read-and-download only, on purpose.",
+    tags: ["MCP","Claude Code","Claude Desktop"],
+    label: "MCP",
+    blurb: "An MCP server that connects Claude to Studeo — read-and-download only, on purpose.",
+    result: "MVP, read-and-download only, by design.",
+    status: "mvp",
   },
   {
     id: "live-analysis",
@@ -74,21 +95,10 @@ export const projects: Project[] = [
     stack: ["Event-driven microservices", "SDD"],
     summary: "AI post-live analysis of live-stream chat, turned into a dashboard to plan the next live.",
     tags: ["Event-driven","SDD"],
+    label: "in progress",
+    blurb: "AI analysis of live-stream chat, turned into a dashboard to plan the next live.",
     result: "In progress, starting from specs.",
     status: "in-progress",
-  },
-  {
-    id: "studeo-mcp",
-    name: "Studeo MCP server",
-    problem:
-      "UniCesumar's learning platform, Studeo, is where my coursework lives, and an AI assistant shouldn't be able to do that work for me.",
-    built:
-      "An MCP server that connects Claude to Studeo. I kept it read-and-download only, on purpose: it supports studying without having AI do the coursework. It's an MVP, working in Claude Code and Claude Desktop.",
-    stack: ["MCP", "Claude Code", "Claude Desktop"],
-    summary: "MCP server that connects Claude to Studeo. Read-and-download only, on purpose.",
-    tags: ["MCP","Claude Code","Claude Desktop"],
-    result: "MVP, read-and-download only, by design.",
-    status: "mvp",
   },
 ];
 

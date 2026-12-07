@@ -17,9 +17,11 @@ export default function Home() {
         <Hero />
         <div className="mx-auto max-w-[1360px] lg:px-10">
 
-          <section id="projects" className={sec}>
-            <ScrambleTitle n="01" label="Selected work">Projects</ScrambleTitle>
-            <Projects />
+          <section id="projects" className={`${sec} lg:flex lg:h-[calc(100svh-4rem)] lg:flex-col lg:pt-10`}>
+            <ScrambleTitle n="01" label="Selected work" className="mb-4 lg:mb-5">Projects</ScrambleTitle>
+            <div className="min-h-0 lg:flex-1">
+              <Projects />
+            </div>
           </section>
 
           <section id="experience" className={sec}>

@@ -79,11 +79,11 @@ export function Scramble({
 }
 
 /** Section header: "01 ——————" hairline divider with the index, then a scrambling title. */
-export function ScrambleTitle({ n, label, children }: { n: string; label?: string; children: string }) {
+export function ScrambleTitle({ n, label, children, className }: { n: string; label?: string; children: string; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, { once: true, margin: "0px 0px -20% 0px" });
   return (
-    <div ref={ref} className="mb-8">
+    <div ref={ref} className={className ?? "mb-8"}>
       <div className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.3em]">
         <span className="text-accent">{n}</span>
         <span aria-hidden className="h-px flex-1 bg-line" />

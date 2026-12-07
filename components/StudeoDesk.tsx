@@ -575,10 +575,7 @@ export default function StudeoDesk() {
   const ledOn = reduced || tick % 6 !== 5;
 
   return (
-    <div id="studeo-desk" className="border border-line bg-[#04070b]">
-      <p className="border-b border-line px-4 py-2 font-mono text-[10px] uppercase tracking-widest text-muted sm:text-xs">
-        studeo-mcp <span className="text-accent">▸</span> read-only session
-      </p>
+    <div id="studeo-desk" className="w-full bg-[#04070b]">
       <svg
         viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
         className="h-auto w-full"

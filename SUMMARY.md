@@ -166,3 +166,13 @@ The page went from a long vertical scroll (about 6,500 px at 1440 wide) to five 
 The client production platform is no longer a project card, and its name is gone from the site (copy, project data, modal, nav and command palette). The facts stay in Experience, under the Lughy (DB1 Group) internship, without the name: sole developer of a production client platform with 3,000+ users, from backend to frontend (Node.js, TypeScript, React, PostgreSQL).
 
 The Projects bento was rebalanced around the remaining four: Puffle Hub stays the large featured tile, Íris and Live-stream post-analysis stack beside it, and Studeo MCP spans the full width below with the desk animation.
+
+## Pass 12 (one project at a time)
+
+The Projects bento came off as too much information: two animations, chips, a flow diagram and controls all on screen at once. The section is now a "one at a time" showcase.
+
+- Desktop: a minimal list on the left (~30%) with number, name and a short label (AI office, AI agent, MCP, in progress). The right panel (~70%) shows only the selected project: its visual, one sentence, at most three tags, and repo / details links. Full write-ups stay in the details dialog.
+- Puffle Hub keeps the office animation, with a single small play button. Studeo MCP keeps the desk animation. Íris and Live-stream post-analysis have quiet original pixel scenes (a board + agent, a monitor + chat), not process diagrams.
+- Step chips, the steps/timer line, the flow boxes and the extra chrome labels are gone from the visible layout.
+- Hover or click selects a project. Arrow keys, Home and End move through the list (tablist semantics). Transitions are a short fade/slide and respect prefers-reduced-motion.
+- The section fits one viewport at 1440×900 and 1280×800. On mobile, a horizontal snap-scroll row of compact tabs sits above the selected panel.

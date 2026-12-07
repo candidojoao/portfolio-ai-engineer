@@ -1,101 +1,194 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { AnimatePresence } from "framer-motion";
-import { projects } from "@/lib/data";
-import ProjectTile, { Tile, TileFoot, TileHead } from "./ProjectTile";
+import * as m from "framer-motion/m";
+import { projects, type Project } from "@/lib/data";
+import { useFinePointer, usePrefersReducedMotion } from "@/lib/hooks";
 import AgentTrace from "./AgentTrace";
 import StudeoDesk from "./StudeoDesk";
-import { Stagger, StaggerItem } from "./Reveal";
+import { IrisVisual, LiveVisual } from "./ProjectVisuals";
 
 const loadModal = () => import("./CaseModal");
 const CaseModal = dynamic(loadModal, { ssr: false });
 
-const cell = "flex *:min-w-0 *:flex-1";
+function Visual({ p }: { p: Project }) {
+  if (p.id === "puffle-hub") return <AgentTrace />;
+  if (p.id === "studeo-mcp") return <StudeoDesk />;
+  if (p.id === "iris") return <IrisVisual />;
+  if (p.id === "live-analysis") return <LiveVisual />;
+  return null;
+}
 
-function Pipeline() {
-  const Box = ({ children }: { children: React.ReactNode }) => (
-    <li className="border border-line bg-bg/60 px-2.5 py-1.5 text-fg/90">{children}</li>
-  );
-  const Arrow = () => (
-    <li aria-hidden className="text-accent">
-      <span className="hidden lg:block xl:hidden">→</span>
-      <span className="text-center lg:hidden xl:block">↓</span>
-    </li>
-  );
-  return (
-    <ol
-      aria-label="Pipeline"
-      className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted lg:flex-row xl:flex-col xl:items-stretch xl:gap-1"
-    >
-      <Box>YouTube · Twitch · TikTok Shop chat</Box>
-      <Arrow />
-      <Box>AI analysis</Box>
-      <Arrow />
-      <Box>dashboard / CRM</Box>
-    </ol>
-  );
+function indexFromHash() {
+  if (typeof window === "undefined") return 0;
+  const h = window.location.hash.replace(/^#/, "");
+  const i = projects.findIndex((p) => p.id === h || `project-${p.id}` === h);
+  return i >= 0 ? i : 0;
 }
 
 export default function Projects() {
-  const [sel, setSel] = useState<string | null>(null);
-  const close = useCallback(() => setSel(null), []);
-  const idx = projects.findIndex((p) => p.id === sel);
-  const at = (id: string) => {
-    const i = projects.findIndex((p) => p.id === id);
-    return { p: projects[i], i, open: () => setSel(id) };
+  const reduced = usePrefersReducedMotion();
+  const fine = useFinePointer();
+  const [sel, setSel] = useState(0);
+  const [open, setOpen] = useState(false);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const close = useCallback(() => setOpen(false), []);
+
+  useEffect(() => {
+    const apply = () => setSel(indexFromHash());
+    apply();
+    window.addEventListener("hashchange", apply);
+    return () => window.removeEventListener("hashchange", apply);
+  }, []);
+
+  const go = (i: number, opts?: { focus?: boolean; hash?: boolean }) => {
+    const n = (i + projects.length) % projects.length;
+    setSel(n);
+    if (opts?.focus) tabs.current[n]?.focus();
+    if (opts?.hash) history.replaceState(null, "", `#project-${projects[n].id}`);
   };
-  const hub = at("puffle-hub");
-  const iris = at("iris");
-  const studeo = at("studeo-mcp");
-  const live = at("live-analysis");
+
+  const onTabsKey = (e: React.KeyboardEvent) => {
+    const map: Record<string, number> = {
+      ArrowDown: sel + 1,
+      ArrowRight: sel + 1,
+      ArrowUp: sel - 1,
+      ArrowLeft: sel - 1,
+      Home: 0,
+      End: projects.length - 1,
+    };
+    if (map[e.key] === undefined) return;
+    e.preventDefault();
+    go(map[e.key], { focus: true, hash: true });
+  };
+
+  const p = projects[sel];
 
   return (
     <>
-      <Stagger className="grid gap-4 lg:grid-cols-12">
-        <StaggerItem className={`${cell} lg:col-span-7 lg:row-span-2`}>
-          <Tile id={`project-${hub.p.id}`} tilt={false} className="flex flex-col">
-            <AgentTrace
-              head={
-                <div className="p-5 pb-4">
-                  <TileHead p={hub.p} index={hub.i} onOpen={hub.open} onPreload={loadModal} />
-                </div>
-              }
-              foot={
-                <div className="mt-auto flex flex-col px-5 pb-5">
-                  <TileFoot p={hub.p} onOpen={hub.open} onPreload={loadModal} />
-                </div>
-              }
-            />
-          </Tile>
-        </StaggerItem>
+      <div className="grid h-full min-h-0 gap-4 lg:grid-cols-[minmax(15rem,3fr)_minmax(0,7fr)] lg:gap-6">
+        <div
+          role="tablist"
+          aria-label="Projects"
+          onKeyDown={onTabsKey}
+          className="tabs-scroll -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 lg:pb-0"
+        >
+          {projects.map((item, i) => {
+            const on = i === sel;
+            return (
+              <button
+                key={item.id}
+                id={`project-${item.id}`}
+                ref={(el) => {
+                  tabs.current[i] = el;
+                }}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                aria-controls="project-panel"
+                tabIndex={on ? 0 : -1}
+                onClick={() => go(i, { hash: true })}
+                onPointerEnter={(e) => {
+                  if (fine && e.pointerType === "mouse") go(i);
+                }}
+                className={`snap-start shrink-0 border px-3 py-2.5 text-left transition-colors lg:w-full lg:border-x-0 lg:border-t-0 lg:border-b lg:border-line lg:px-4 lg:py-4 ${
+                  on
+                    ? "border-accent bg-panel text-fg lg:border-b-line lg:bg-transparent"
+                    : "border-line bg-transparent text-muted hover:text-fg"
+                }`}
+              >
+                <span className="flex items-start gap-3">
+                  <span
+                    aria-hidden
+                    className={`mt-2 hidden h-px w-5 shrink-0 transition-all lg:block ${on ? "w-8 bg-accent" : "bg-muted/60"}`}
+                  />
+                  <span className={`mt-0.5 font-mono text-[11px] tabular-nums ${on ? "text-accent" : "text-muted"}`}>
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className={`min-w-0 flex-1 font-mono text-sm font-bold leading-tight lg:text-base ${on ? "text-fg" : ""}`}>
+                    {item.name}
+                  </span>
+                  <span className="shrink-0 pt-0.5 font-mono text-[10px] uppercase tracking-widest text-muted">{item.label}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
-        <StaggerItem className={`${cell} lg:col-span-5`}>
-          <ProjectTile p={iris.p} index={iris.i} onOpen={iris.open} onPreload={loadModal} />
-        </StaggerItem>
-        <StaggerItem className={`${cell} lg:col-span-5`}>
-          <ProjectTile p={live.p} index={live.i} onOpen={live.open} onPreload={loadModal}>
-            <Pipeline />
-          </ProjectTile>
-        </StaggerItem>
-
-        <StaggerItem className={`${cell} lg:col-span-12`}>
-          <Tile id={`project-${studeo.p.id}`} tilt={false} className="grid lg:grid-cols-[minmax(16rem,1fr)_minmax(0,2fr)]">
-            <div className="flex flex-col p-5">
-              <TileHead p={studeo.p} index={studeo.i} onOpen={studeo.open} onPreload={loadModal} />
-              <TileFoot p={studeo.p} onOpen={studeo.open} onPreload={loadModal} />
-            </div>
-            <div className="flex items-center border-t border-line p-4 lg:border-l lg:border-t-0">
-              <div className="w-full">
-                <StudeoDesk />
+        <div
+          id="project-panel"
+          role="tabpanel"
+          aria-labelledby={`project-${p.id}`}
+          className="flex min-h-0 flex-col border border-line bg-panel lg:h-full"
+        >
+          <AnimatePresence mode="wait" initial={false}>
+            <m.div
+              key={p.id}
+              className="flex min-h-0 flex-1 flex-col"
+              initial={reduced ? false : { opacity: 0, x: 18 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={reduced ? { opacity: 1 } : { opacity: 0, x: -12 }}
+              transition={{ duration: reduced ? 0 : 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="flex min-h-0 w-full flex-1 flex-col justify-center overflow-hidden bg-[#04070b]">
+                <Visual p={p} />
               </div>
-            </div>
-          </Tile>
-        </StaggerItem>
-      </Stagger>
+              <div className="shrink-0 border-t border-line px-4 py-3 sm:px-5 sm:py-4">
+                <h3 className="font-mono text-base font-bold text-fg sm:text-lg">
+                  {p.name}
+                  {p.status === "in-progress" && (
+                    <span className="ml-2 align-middle font-mono text-[10px] uppercase tracking-widest text-accent">in progress</span>
+                  )}
+                  {p.status === "mvp" && (
+                    <span className="ml-2 align-middle font-mono text-[10px] uppercase tracking-widest text-muted">MVP</span>
+                  )}
+                </h3>
+                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-fg/80">{p.blurb}</p>
+                <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
+                  <ul className="flex flex-wrap gap-1.5" aria-label="Stack">
+                    {p.tags.slice(0, 3).map((t) => (
+                      <li key={t} className="border border-line px-2 py-0.5 font-mono text-[11px] text-muted">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                  <span className="flex items-center gap-4 font-mono text-xs">
+                    {p.href && (
+                      <a
+                        href={p.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted hover:text-accent"
+                      >
+                        repo <span aria-hidden>↗</span>
+                        <span className="sr-only"> (opens GitHub repository)</span>
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        loadModal();
+                        setOpen(true);
+                      }}
+                      onPointerEnter={loadModal}
+                      onFocus={loadModal}
+                      aria-haspopup="dialog"
+                      className="text-accent transition-colors hover:text-fg"
+                    >
+                      details ▸
+                    </button>
+                  </span>
+                </div>
+              </div>
+            </m.div>
+          </AnimatePresence>
+        </div>
+      </div>
+
       <AnimatePresence>
-        {sel && idx >= 0 && <CaseModal key={sel} p={projects[idx]} index={idx} onClose={close} />}
+        {open && <CaseModal p={p} index={sel} onClose={close} />}
       </AnimatePresence>
     </>
   );
