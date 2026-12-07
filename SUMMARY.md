@@ -143,3 +143,9 @@ The Studeo MCP section has an original pixel-art study desk: a tired yellow smil
 ## Pass 8 (hub office sprites)
 
 The office animation was redrawn with larger, original pixel sprites so the pixels read clearly (`shape-rendering: crispEdges`, `image-rendering: pixelated`). The three agent creatures follow the approved round fluffy design, recolored per agent (cyan, royal blue, and a dark grey body with blue tufts). The penguin is an original drawing in the same chunky front-facing style, wearing a blue / white / navy knit beanie with a pom-pom. Idle motion adds blinking, a gentle bob, wiggling tufts and a waddling walk. `prefers-reduced-motion` still freezes the scene. The Studeo desk animation is unchanged.
+
+## Pass 9 (about tastes, Studeo desk)
+
+About / Off the keyboard no longer lists cult films. Severance stays. Music is just "Rock and metal".
+
+The Studeo desk animation was redrawn to match the owner's reference: a lumpy tired yellow smiley leaning toward a chunky 3/4 CRT on a desktop case, mug and wavy steam included. The question loop, read-only Claude replies, bubbles and `prefers-reduced-motion` are unchanged. Idle motion adds wavering steam, drooping/blinking eyes, a sleepy nod and a flickering power LED. The Puffle Hub office is unchanged.

@@ -73,15 +73,20 @@ function ball() {
   return out(g);
 }
 
-function reel() {
+function door() {
   const g = grid(15, 15);
-  for (let y = 0; y < 15; y++) for (let x = 0; x < 15; x++) {
-    const d = Math.hypot(x - 7, y - 7);
-    if (d <= 6.6) g[y][x] = d > 5.6 ? "w" : "s";
+  // original doorway — not a film reel
+  for (let y = 1; y <= 13; y++) {
+    g[y][3] = "s";
+    g[y][11] = "s";
   }
-  const holes: [number, number][] = [[7, 3], [11, 6], [10, 10], [4, 10], [3, 6]];
-  holes.forEach(([x, y]) => { g[y][x] = "k"; g[y + 1][x] = "k"; g[y][x + 1] = "k"; g[y + 1][x + 1] = "k"; });
-  g[7][7] = "b"; g[7][6] = "w"; g[6][7] = "w"; g[7][8] = "w"; g[8][7] = "w";
+  for (let x = 3; x <= 11; x++) g[1][x] = "s";
+  for (let y = 2; y <= 13; y++) {
+    for (let x = 4; x <= 10; x++) g[y][x] = "k";
+  }
+  for (let y = 2; y <= 13; y++) g[y][7] = "s";
+  g[8][9] = "b";
+  g[9][9] = "b";
   return out(g);
 }
 
@@ -103,8 +108,8 @@ const icons = [
   { label: "Santos FC", rows: jersey(), cols: 15 },
   { label: "CS2", rows: crosshair(), cols: 15 },
   { label: "Rocket League", rows: ball(), cols: 19 },
-  { label: "Cult cinema & Severance", rows: reel(), cols: 15 },
-  { label: "From sertanejo to Limp Bizkit", rows: note(), cols: 15 },
+  { label: "Severance", rows: door(), cols: 15 },
+  { label: "Rock and metal", rows: note(), cols: 15 },
 ];
 
 function Barcode() {

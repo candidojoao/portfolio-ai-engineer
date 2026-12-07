@@ -136,9 +136,6 @@ export const tastes = [
   { label: "Santos FC", detail: "Santos FC" },
   { label: "CS2", detail: "Counter-Strike 2" },
   { label: "Rocket League", detail: "Rocket League" },
-  {
-    label: "Cult cinema",
-    detail: "Tarantino, Nolan, Fincher, Guy Ritchie — Fight Club, Pulp Fiction, Se7en, Snatch, Kill Bill, Nolan's Batman trilogy. And Severance.",
-  },
-  { label: "Music", detail: "From sertanejo to Limp Bizkit" },
+  { label: "Severance", detail: "Severance" },
+  { label: "Music", detail: "Rock and metal" },
 ];
