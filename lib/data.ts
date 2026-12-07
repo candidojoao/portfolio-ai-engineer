@@ -67,7 +67,7 @@ export const projects: Project[] = [
   {
     id: "3dpe",
     name: "3dPé",
-    problem: "A production platform that needed an engineer to own it end to end.",
+    problem: "A real production platform with thousands of users, and one developer to own it end to end.",
     built: "Sole developer: backend, database and frontend of the whole platform.",
     stack: ["Node.js", "Express", "Knex", "PostgreSQL", "React", "TypeScript"],
     result: "3,000+ users.",

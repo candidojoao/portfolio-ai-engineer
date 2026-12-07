@@ -1,0 +1,90 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useInView } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/hooks";
+
+const GLYPHS = "0123456789#%&$@!?<>/\\|=+*";
+
+type Phase = "pre" | "run" | "done";
+
+/** Text that resolves from random glyphs into the real string. */
+export function Scramble({
+  text,
+  active = true,
+  delay = 0,
+  duration = 900,
+  glitch = false,
+  className = "",
+}: {
+  text: string;
+  active?: boolean;
+  delay?: number;
+  duration?: number;
+  glitch?: boolean;
+  className?: string;
+}) {
+  const reduced = usePrefersReducedMotion();
+  const [phase, setPhase] = useState<Phase>("pre");
+  const [out, setOut] = useState(text);
+  const started = useRef(false);
+
+  useEffect(() => {
+    if (reduced) {
+      setPhase("done");
+      setOut(text);
+      return;
+    }
+    if (!active || started.current) return;
+    started.current = true;
+    let raf = 0;
+    const to = window.setTimeout(() => {
+      setPhase("run");
+      const t0 = performance.now();
+      const at = [...text].map((_, i) => (i / text.length) * duration * 0.65 + Math.random() * duration * 0.3);
+      let last = 0;
+      const tick = (now: number) => {
+        const el = now - t0;
+        if (now - last > 32) {
+          last = now;
+          setOut([...text].map((c, i) => (c === " " || el >= at[i] ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join(""));
+        }
+        if (el < duration) raf = requestAnimationFrame(tick);
+        else {
+          setOut(text);
+          setPhase("done");
+        }
+      };
+      raf = requestAnimationFrame(tick);
+    }, delay);
+    return () => {
+      clearTimeout(to);
+      cancelAnimationFrame(raf);
+      started.current = false;
+    };
+  }, [active, delay, duration, reduced, text]);
+
+  return (
+    <span
+      aria-label={text}
+      className={`${className} ${phase === "pre" ? "scr-pre" : ""} ${glitch && phase === "run" ? "glitch" : ""}`}
+      data-text={out}
+    >
+      <span aria-hidden>{out}</span>
+    </span>
+  );
+}
+
+/** Section title block (Fight Club title-card cut): scrambles once when scrolled into view. */
+export function ScrambleTitle({ n, children }: { n: string; children: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const seen = useInView(ref, { once: true, margin: "0px 0px -20% 0px" });
+  return (
+    <div ref={ref} className="mb-8 border-y border-line py-3">
+      <span className="font-mono text-xs uppercase tracking-[0.3em] text-accent">{n}</span>
+      <h2 className="font-mono text-2xl font-bold uppercase tracking-tight sm:text-3xl">
+        <Scramble text={children} active={seen} duration={650} glitch />
+      </h2>
+    </div>
+  );
+}

@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EMAIL, profile, projects, sections } from "@/lib/data";
+import * as m from "framer-motion/m";
+import { AnimatePresence } from "framer-motion";
+import { scrollToId } from "@/lib/scroll";
 import Terminal from "./Terminal";
 
 type Item = { id: string; label: string; hint: string; run: () => void; keepOpen?: boolean };
@@ -49,7 +52,7 @@ export default function CommandPalette() {
   const items: Item[] = useMemo(() => {
     const go = (hash: string) => () => {
       close();
-      document.getElementById(hash)?.scrollIntoView();
+      scrollToId(hash);
       history.replaceState(null, "", `#${hash}`);
     };
     const ext = (url: string) => () => {
@@ -82,14 +85,28 @@ export default function CommandPalette() {
 
   const filtered = items.filter((i) => i.label.toLowerCase().includes(q.toLowerCase()));
 
-  if (!open) return null;
-
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/80 px-3 pt-[10vh]"
+    <AnimatePresence>
+      {open && (
+    <m.div
+      key="palette"
+      className="fixed inset-0 z-[70] flex items-start justify-center bg-black/80 px-3 pt-[10vh]"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.16 }}
       onMouseDown={(e) => e.target === e.currentTarget && close()}
     >
-      <div role="dialog" aria-modal="true" aria-label="Command palette" className="w-full max-w-xl border border-accent/60 bg-panel">
+      <m.div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Command palette"
+        initial={{ opacity: 0, scale: 0.96, y: -8 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.97, y: -6 }}
+        transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full max-w-xl border border-accent/60 bg-panel"
+      >
         {mode === "palette" ? (
           <>
             <input
@@ -115,7 +132,7 @@ export default function CommandPalette() {
               aria-label="Search commands"
               className="w-full border-b border-line bg-transparent px-4 py-3 font-mono text-sm text-fg outline-none placeholder:text-muted"
             />
-            <ul className="max-h-[50vh] overflow-y-auto py-1" role="listbox">
+            <ul className="max-h-[50vh] overflow-y-auto py-1" role="listbox" data-lenis-prevent>
               {filtered.map((it, i) => (
                 <li key={it.id} role="option" aria-selected={i === sel}>
                   <button
@@ -151,7 +168,9 @@ export default function CommandPalette() {
             <Terminal onExit={close} className="h-[55vh] border-0" />
           </div>
         )}
-      </div>
-    </div>
+      </m.div>
+    </m.div>
+      )}
+    </AnimatePresence>
   );
 }

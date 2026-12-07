@@ -7,9 +7,10 @@ export type TermResult = {
   cwd?: TermState["cwd"];
   open?: string;
   exit?: boolean;
+  event?: { type: "cheer"; say: string } | { type: "refine" };
 };
 
-export const COMMANDS = ["help", "whoami", "ls", "cd", "cat", "cv", "contact", "clear", "refine", "exit"];
+export const COMMANDS = ["help", "whoami", "ls", "cd", "cat", "cv", "contact", "clear", "refine", "gg", "defuse", "rl", "exit"];
 
 const rootFiles = ["about.txt", "projects/"];
 
@@ -51,6 +52,10 @@ export function run(raw: string, state: TermState): TermResult {
           "clear          clear the screen",
           "refine         ...",
           "exit           leave the terminal",
+          "",
+          "fun:",
+          "gg | defuse    a CS2 moment",
+          "rl             a Rocket League moment",
         ],
       };
     case "whoami":
@@ -90,8 +95,29 @@ export function run(raw: string, state: TermState): TermResult {
       return { lines: [], clear: true };
     case "exit":
       return { lines: [], exit: true };
+    case "gg":
+    case "defuse":
+      return {
+        lines: [
+          "   .-------------------------.",
+          "   | [] [] [] [] [] [] [] [] |",
+          "   |        0 : 0 1          |",
+          "   | ======================= |",
+          "   '-------------------------'",
+          "",
+          "Bomb has been defused.",
+          "Counter-Terrorists win.",
+        ],
+        event: { type: "cheer", say: "Bomb has been defused. GG!" },
+      };
+    case "rl":
+      return {
+        lines: ["      _.---._", "    .'  o  o '.     <- ball", "    '._  __  _.'", "       '----'", "", "What a save!"],
+        event: { type: "cheer", say: "What a save!" },
+      };
     case "refine":
       return {
+        event: { type: "refine" },
         lines: [
           "Opening macrodata file ... ",
           "",

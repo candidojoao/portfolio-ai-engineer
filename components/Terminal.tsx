@@ -39,6 +39,7 @@ export default function Terminal({
     setLines((l) => [...l, { text: `${prompt(state)} ${cmd}`, cmd: true }, ...res.lines.map((text) => ({ text }))]);
     if (res.cwd) setState({ cwd: res.cwd });
     if (res.open) window.open(res.open, "_blank", "noopener");
+    if (res.event) window.dispatchEvent(new CustomEvent("term-event", { detail: res.event }));
     if (res.exit) onExit?.();
   }
 
@@ -71,6 +72,8 @@ export default function Terminal({
     <div
       ref={box}
       onClick={() => input.current?.focus()}
+      data-native-cursor
+      data-lenis-prevent
       className={`overflow-y-auto border border-line bg-black/60 p-4 font-mono text-sm leading-relaxed ${className}`}
     >
       {lines.map((l, i) => (

@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import * as m from "framer-motion/m";
+import { usePrefersReducedMotion } from "@/lib/hooks";
+import Robot, { ROBOT_NAMES, type RobotKind } from "./Robots";
+
+const KINDS: RobotKind[] = ["grok", "claude", "codex"];
+const POS = ["16.667%", "50%", "83.333%"];
 
 const steps = [
   { agent: "Grok", role: "orchestrates", log: "Reads the brief, splits it into tasks, delegates the build." },
@@ -9,63 +15,188 @@ const steps = [
   { agent: "Hub", role: "done", log: "Task closed. Result delivered back to me." },
 ];
 
-type Status = "idle" | "running" | "done";
+type Phase =
+  | { k: "say"; who: number; text: string; step: number }
+  | { k: "pass"; from: number; to: number }
+  | { k: "cheer" };
+
+const PHASES: Phase[] = [
+  { k: "say", who: 0, text: "Splitting the brief into 3 tasks…", step: 0 },
+  { k: "pass", from: 0, to: 1 },
+  { k: "say", who: 1, text: "Building the feature, running tests…", step: 1 },
+  { k: "pass", from: 1, to: 2 },
+  { k: "say", who: 2, text: "Reviewed the diff: 2 edge cases, fixes approved.", step: 2 },
+  { k: "pass", from: 2, to: 0 },
+  { k: "say", who: 0, text: "Done. Delivered back to João.", step: 3 },
+  { k: "cheer" },
+];
 
 export default function AgentTrace() {
-  const [idx, setIdx] = useState(-1); // current running step; steps.length = finished
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const playing = idx >= 0 && idx < steps.length;
+  const reduced = usePrefersReducedMotion();
+  const [phase, setPhase] = useState(-1); // -1 idle, PHASES.length = finished
+  const [typed, setTyped] = useState(0);
+  const running = phase >= 0 && phase < PHASES.length;
+  const finished = phase >= PHASES.length;
 
   useEffect(() => {
-    if (!playing) return;
-    timer.current = setTimeout(() => setIdx((i) => i + 1), idx === steps.length - 1 ? 900 : 1500);
+    if (!running) return;
+    const ph = PHASES[phase];
+    const timers: number[] = [];
+    let iv: number | undefined;
+    const next = (ms: number) => timers.push(window.setTimeout(() => setPhase((p) => p + 1), ms));
+    if (ph.k === "say") {
+      if (reduced) {
+        setTyped(ph.text.length);
+        next(1300);
+      } else {
+        setTyped(0);
+        let n = 0;
+        iv = window.setInterval(() => {
+          n++;
+          setTyped(n);
+          if (n >= ph.text.length) {
+            clearInterval(iv);
+            next(700);
+          }
+        }, 26);
+      }
+    } else if (ph.k === "pass") next(reduced ? 350 : 900);
+    else next(reduced ? 1600 : 2600);
     return () => {
-      if (timer.current) clearTimeout(timer.current);
+      timers.forEach(clearTimeout);
+      clearInterval(iv);
     };
-  }, [idx, playing]);
+  }, [phase, running, reduced]);
 
-  const status = (i: number): Status => (idx > i ? "done" : idx === i ? "running" : "idle");
+  const cur = running ? PHASES[phase] : null;
+  let sayIdx = -1;
+  for (let i = Math.min(phase, PHASES.length - 1); i >= 0; i--) if (PHASES[i].k === "say") { sayIdx = i; break; }
+  const say = sayIdx >= 0 ? (PHASES[sayIdx] as Extract<Phase, { k: "say" }>) : null;
+  const shown = say ? (phase === sayIdx ? say.text.slice(0, typed) : say.text) : "";
+  const typing = cur?.k === "say" && typed < cur.text.length;
+  const speaker = cur?.k === "say" ? cur.who : -1;
+  const cheering = cur?.k === "cheer";
+  const bubbleAt = say ? POS[say.who] : POS[0];
+
+  const stepStatus = (i: number) => {
+    const idx = PHASES.findIndex((p) => p.k === "say" && p.step === i);
+    return phase > idx ? "done" : phase === idx ? "running" : "idle";
+  };
 
   return (
     <div className="border border-line bg-panel">
-      <div className="flex items-center justify-between border-b border-line px-4 py-3">
-        <span className="font-mono text-xs text-muted">
-          puffle-hub <span className="text-accent">▸</span> simulated task
+      <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+        <span className="flex min-w-0 items-center gap-2 font-mono text-xs text-muted">
+          <span
+            aria-hidden
+            className={`h-2 w-2 shrink-0 ${running ? "pulse-run bg-accent shadow-[0_0_10px_#3b82ff]" : finished ? "bg-accent/50" : "bg-muted/60"}`}
+          />
+          <span className="truncate">
+            puffle-hub <span className="text-accent">▸</span> control room
+          </span>
         </span>
         <button
           type="button"
-          onClick={() => setIdx(0)}
-          disabled={playing}
-          className="font-mono text-xs border border-accent px-3 py-1.5 text-accent hover:bg-accent hover:text-bg disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-accent"
+          onClick={() => {
+            setTyped(0);
+            setPhase(0);
+          }}
+          disabled={running}
+          className="shrink-0 border border-accent px-3 py-1.5 font-mono text-xs text-accent transition-colors hover:bg-accent hover:text-bg disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-accent"
         >
-          {playing ? "running…" : idx >= steps.length ? "▶ replay" : "▶ play"}
+          {running ? "running…" : finished ? "↻ replay" : "▶ play"}
         </button>
       </div>
-      <ol className="divide-y divide-line" aria-live="polite">
+
+      <div className="scan relative px-2 pb-5 pt-6 sm:px-6">
+        {/* data line */}
+        <div aria-hidden className="absolute inset-x-0 top-[3.25rem] mx-2 sm:top-16 sm:mx-6">
+          <div className="relative">
+            <div className="absolute left-[16.667%] right-[16.667%] top-0 border-t border-dashed border-accent/40" />
+            {cur?.k === "pass" && (
+              <m.div
+                key={phase}
+                className="absolute -top-[5px] h-[10px] w-[10px] -translate-x-1/2 bg-accent shadow-[0_0_12px_3px_rgba(59,130,255,.8)]"
+                initial={{ left: POS[cur.from] }}
+                animate={{ left: POS[cur.to] }}
+                transition={{ duration: reduced ? 0.01 : 0.8, ease: "easeInOut" }}
+              />
+            )}
+          </div>
+        </div>
+
+        <div className="relative grid grid-cols-3">
+          {KINDS.map((k, i) => {
+            const active = speaker === i;
+            return (
+              <div key={k} className="flex flex-col items-center text-center">
+                <m.div
+                  className="h-14 w-14 sm:h-20 sm:w-20"
+                  style={{ filter: active || cheering ? "drop-shadow(0 0 8px rgba(59,130,255,.9))" : "none" }}
+                  animate={
+                    cheering
+                      ? { y: [0, -14, 0] }
+                      : active
+                        ? { y: [0, -8, 0] }
+                        : { y: 0 }
+                  }
+                  transition={
+                    cheering
+                      ? { duration: 0.5, repeat: 4, delay: i * 0.12 }
+                      : active
+                        ? { duration: 0.55, repeat: Infinity }
+                        : { duration: 0.2 }
+                  }
+                >
+                  <Robot kind={k} talk={active && typing} cheer={cheering} delay={i * 0.4} className="h-full w-full" />
+                </m.div>
+                <div className={`mt-2 border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider sm:px-2 sm:text-xs ${active ? "border-accent text-accent" : "border-line text-muted"}`}>
+                  {ROBOT_NAMES[k].name}
+                </div>
+                <div className="mt-1 font-mono text-[10px] text-muted/70 sm:text-xs">{ROBOT_NAMES[k].role}</div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* speech bubble */}
+        <div aria-hidden className="relative mt-5 min-h-[4.25rem] border border-accent/40 bg-black/50 px-3 py-3 font-mono text-xs sm:text-sm">
+          <m.span
+            className="absolute -top-[5px] h-2.5 w-2.5 -translate-x-1/2 rotate-45 border-l border-t border-accent/40 bg-[#05070a]"
+            animate={{ left: bubbleAt }}
+            transition={{ duration: reduced ? 0 : 0.35 }}
+          />
+          {say ? (
+            <p>
+              <span className="text-accent">{ROBOT_NAMES[KINDS[say.who]].name} ▸ </span>
+              <span className="text-fg">{shown}</span>
+              {(typing || running) && <span className="caret" />}
+            </p>
+          ) : (
+            <p className="text-muted">
+              Hub idle. Press <span className="text-accent">play</span> to send a simulated task through the three agents.
+            </p>
+          )}
+        </div>
+      </div>
+
+      <ol className="divide-y divide-line border-t border-line" aria-live="polite" aria-label="Task log">
         {steps.map((s, i) => {
-          const st = status(i);
+          const st = stepStatus(i);
           return (
-            <li
-              key={s.agent}
-              className={`flex gap-4 px-4 py-4 transition-colors ${st === "running" ? "bg-accent/10" : ""}`}
-              data-status={st}
-            >
+            <li key={s.agent} className={`flex gap-3 px-4 py-3 transition-colors ${st === "running" ? "bg-accent/10" : ""}`} data-status={st}>
               <span
-                className={`mt-1.5 h-2.5 w-2.5 shrink-0 border ${
-                  st === "running"
-                    ? "pulse-run border-accent bg-accent shadow-[0_0_12px_#3b82ff]"
-                    : st === "done"
-                      ? "border-accent bg-accent/40"
-                      : "border-muted"
+                className={`mt-1.5 h-2 w-2 shrink-0 border ${
+                  st === "running" ? "border-accent bg-accent" : st === "done" ? "border-accent bg-accent/40" : "border-muted"
                 }`}
                 aria-hidden
               />
               <div className="min-w-0">
-                <div className={`font-mono text-sm ${st === "idle" ? "text-muted" : "text-accent"}`}>
+                <div className={`font-mono text-xs ${st === "idle" ? "text-muted" : "text-accent"}`}>
                   {s.agent} <span className="text-muted">{s.role}</span>
                   <span className="sr-only"> — {st}</span>
                 </div>
-                <p className={`mt-1 text-sm ${st === "idle" ? "text-muted/60" : "text-fg"}`}>{s.log}</p>
+                <p className={`mt-0.5 text-sm ${st === "idle" ? "text-muted/60" : "text-fg/90"}`}>{s.log}</p>
               </div>
             </li>
           );
