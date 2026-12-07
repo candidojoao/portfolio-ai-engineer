@@ -8,7 +8,7 @@ export default function Icon() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", background: "#06080c", display: "flex", alignItems: "center", justifyContent: "center" }}>
-        <PixelJ size={5} />
+        <PixelJ size={3} small />
       </div>
     ),
     size,

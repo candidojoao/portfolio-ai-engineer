@@ -53,7 +53,7 @@ export default function Home() {
           <Contact />
         </section>
 
-        <footer className="border-t border-line px-4 py-10 font-mono text-xs text-muted sm:px-8 lg:px-0">
+        <footer className="border-t border-line px-4 pb-24 pt-10 font-mono text-xs text-muted sm:px-8 sm:pb-10 lg:px-0">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             <li><a className="inline-flex min-h-10 min-w-10 items-center hover:text-accent" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
             <li><a className="inline-flex min-h-10 min-w-10 items-center hover:text-accent" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>

@@ -25,7 +25,7 @@ export default function OG() {
           <div style={{ color: "#d9dfea", fontSize: 38, marginTop: 24 }}>AI Automation &amp; Software Engineer</div>
           <div style={{ color: "#6b778c", fontSize: 26, marginTop: 36 }}>Creativity and speed, wired together with AI.</div>
         </div>
-        <PixelJ size={26} />
+        <PixelJ size={17} />
       </div>
     ),
     size,

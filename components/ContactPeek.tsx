@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import * as m from "framer-motion/m";
 import { AnimatePresence } from "framer-motion";
 import { Pixel } from "./pixel";
-import { BASE, Eyes, PAL } from "./jsprite";
+import { PAL, SMALL, SMALL_COLS } from "./jsprite";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 import { getLenis } from "@/lib/scroll";
 
@@ -32,7 +32,7 @@ export default function ContactPeek() {
     const check = () => {
       raf = 0;
       const zone = { l: window.innerWidth - 84, t: window.innerHeight - 84 };
-      const hit = [...document.querySelectorAll<HTMLElement>("#contact a, #contact button, footer a")].some((el) => {
+      const hit = [...document.querySelectorAll<HTMLElement>("#contact a, #contact button, footer a, footer li, footer p")].some((el) => {
         const r = el.getBoundingClientRect();
         return r.right > zone.l && r.bottom > zone.t && r.top < window.innerHeight && r.left < window.innerWidth;
       });
@@ -97,20 +97,19 @@ export default function ContactPeek() {
             type="button"
             onClick={go}
             aria-label="Jump to the copy email button"
-            className="block h-[52px] w-[48px] cursor-pointer"
+            className="block h-[54px] w-[48px] cursor-pointer"
           >
             <Pixel
-              rows={BASE}
+              rows={SMALL}
               pal={PAL}
-              cols={16}
+              cols={SMALL_COLS}
               className="h-full w-full"
               extra={
                 <>
-                  <Eyes ex={1} ey={0} />
                   {wave && (
                     <g className={reduced ? "" : "px-wave"}>
-                      <rect x={14} y={7} width={2} height={2} fill={PAL.f} />
-                      <rect x={14} y={9} width={2} height={4} fill={PAL.u} />
+                      <rect x={13} y={10} width={3} height={3} fill={PAL.f} />
+                      <rect x={13} y={13} width={3} height={5} fill={PAL.j} />
                     </g>
                   )}
                 </>

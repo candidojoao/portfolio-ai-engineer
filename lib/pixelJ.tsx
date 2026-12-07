@@ -1,14 +1,24 @@
-// Shared pixel J for generated images (OG image + favicon). Pure JSX, no client code.
-const J = ["....xxxxxx", "....xxxxxx", "......xx..", "......xx..", "......xx..", "......xx..", "x.....xx..", "xx....xx..", ".xxxxxxx..", "..xxxxx..."];
+// Pixel J for generated images (OG image + favicon). Pure JSX from the shared sprite.
+import { BIG_STATIC, PAL, SMALL } from "./jSprite";
 
-export function PixelJ({ size, color = "#3b82ff" }: { size: number; color?: string }) {
-  const rows = J.map((r) => r.padEnd(10, "."));
+function runs(row: string) {
+  const out: { k: string; n: number }[] = [];
+  for (const ch of row) {
+    const last = out[out.length - 1];
+    if (last && last.k === ch) last.n++;
+    else out.push({ k: ch, n: 1 });
+  }
+  return out;
+}
+
+export function PixelJ({ size, small = false }: { size: number; small?: boolean }) {
+  const rows = small ? SMALL : BIG_STATIC;
   return (
     <div style={{ display: "flex", flexDirection: "column" }}>
       {rows.map((r, y) => (
-        <div key={y} style={{ display: "flex" }}>
-          {[...r].map((c, x) => (
-            <div key={x} style={{ width: size, height: size, background: c === "x" ? color : "transparent" }} />
+        <div key={y} style={{ display: "flex", height: size }}>
+          {runs(r).map((c, i) => (
+            <div key={i} style={{ width: size * c.n, height: size, background: c.k !== "." && PAL[c.k] ? PAL[c.k] : "transparent" }} />
           ))}
         </div>
       ))}

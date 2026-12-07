@@ -106,3 +106,10 @@ framework preset "Next.js", no environment variables needed. Work is on branch `
 | Desktop | 99 | 100 | 100 | 100 |
 
 All targets reached. First run before the fixes was mobile 86 / 96 / 100 / 100. Run against localhost, so real-network numbers will differ a little.
+
+## Pass 4 (character likeness)
+- **One shared sprite** in `lib/jSprite.ts` (palette, 24x30 large sprite, 16x18 small sprite, eye baking). Used by the hero desk scene and cursor-following mascot (`JMascot`), the personnel badge portrait, the contact peek (small sprite), the favicon (small sprite) and the OG image (large sprite, via `lib/pixelJ.tsx`).
+- **Look:** short dark-brown quiff swept to one side with darker, shorter sides, fair skin, brown eyes and straight brows, a thick two-row brown mustache over a small closed mouth, charcoal suit with lapels, white collar and a royal-blue tie. No headphones or hoodie.
+- **Behaviours kept:** eyes follow the cursor (brown pupils within the whites), blink, wave (suit sleeve + cuff + hand), cheer (`gg`/`defuse`), speech bubbles, idle hint, 5-click Santos scarf (now striped, worn over the suit and tie, no crest), reduced-motion static pose. New: the mouth does a 1px "talk" while a bubble is up (skipped under reduced motion).
+- **Fixes:** footer has `pb-24` on mobile and the contact peek also slides away when footer text is under it, so it no longer covers text. Agent-trace replay checked with Playwright: click play, "running…" at 1.5s, "↻ replay" at about 13.5s (not stuck).
+- Build: first-load JS 147 kB. Screenshots in `~/pf-tools/p4/`.
