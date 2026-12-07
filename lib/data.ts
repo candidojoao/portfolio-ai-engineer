@@ -53,17 +53,6 @@ export const projects: Project[] = [
     href: "https://github.com/candidojoao/puffle-hub",
   },
   {
-    id: "3dpe",
-    name: "3dPé",
-    problem: "A real production platform with thousands of users, and one developer to own it end to end.",
-    built:
-      "Sole developer of the full-stack platform: backend, database and frontend (Node.js, Express, Knex, TypeScript, React, PostgreSQL).",
-    stack: ["Node.js", "Express", "Knex", "TypeScript", "React", "PostgreSQL"],
-    summary: "Production platform with 3,000+ users. I'm the sole developer, from backend to frontend.",
-    tags: ["Node.js","TypeScript","React","PostgreSQL"],
-    result: "3,000+ users.",
-  },
-  {
     id: "iris",
     name: "Íris",
     problem: "Demand management was split across Azure DevOps and Teams, and the work of moving it along was manual.",
@@ -73,19 +62,6 @@ export const projects: Project[] = [
     summary: "AI agent for demand management, co-built at Lughy. Live in 4 client projects.",
     tags: ["n8n","Claude API","Azure DevOps","Teams"],
     result: "Live in 4 client projects.",
-  },
-  {
-    id: "studeo-mcp",
-    name: "Studeo MCP server",
-    problem:
-      "UniCesumar's learning platform, Studeo, is where my coursework lives, and an AI assistant shouldn't be able to do that work for me.",
-    built:
-      "An MCP server that connects Claude to Studeo. I kept it read-and-download only, on purpose: it supports studying without having AI do the coursework. It's an MVP, working in Claude Code and Claude Desktop.",
-    stack: ["MCP", "Claude Code", "Claude Desktop"],
-    summary: "MCP server that connects Claude to Studeo. Read-and-download only, on purpose.",
-    tags: ["MCP","Claude Code","Claude Desktop"],
-    result: "MVP, read-and-download only, by design.",
-    status: "mvp",
   },
   {
     id: "live-analysis",
@@ -100,6 +76,19 @@ export const projects: Project[] = [
     tags: ["Event-driven","SDD"],
     result: "In progress, starting from specs.",
     status: "in-progress",
+  },
+  {
+    id: "studeo-mcp",
+    name: "Studeo MCP server",
+    problem:
+      "UniCesumar's learning platform, Studeo, is where my coursework lives, and an AI assistant shouldn't be able to do that work for me.",
+    built:
+      "An MCP server that connects Claude to Studeo. I kept it read-and-download only, on purpose: it supports studying without having AI do the coursework. It's an MVP, working in Claude Code and Claude Desktop.",
+    stack: ["MCP", "Claude Code", "Claude Desktop"],
+    summary: "MCP server that connects Claude to Studeo. Read-and-download only, on purpose.",
+    tags: ["MCP","Claude Code","Claude Desktop"],
+    result: "MVP, read-and-download only, by design.",
+    status: "mvp",
   },
 ];
 
@@ -122,7 +111,7 @@ export const experience = [
     role: "Software Developer Intern",
     org: "Lughy (DB1 Group) · junior level",
     bullets: [
-      "Sole developer of 3dPé, a production platform with 3,000+ users.",
+      "Sole developer of a production client platform with 3,000+ users, from backend to frontend (Node.js, TypeScript, React, PostgreSQL).",
       "Co-built Íris, an AI agent live in 4 client projects.",
     ],
   },

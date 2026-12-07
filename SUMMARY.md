@@ -39,7 +39,7 @@ framework preset "Next.js", no environment variables needed. Work is on branch `
 **Fixes**
 - Mobile layout: the page wrapper is now `lg:flex` (the mobile header was a flex sibling of `<main>`, pushing content ~160px right). At 375px the text starts at 16px and there is no horizontal overflow.
 - Next.js dev indicator hidden (`devIndicators: false`).
-- 3dPé problem line now reads: "A real production platform with thousands of users, and one developer to own it end to end."
+- A production-platform problem line now reads: "A real production platform with thousands of users, and one developer to own it end to end."
 
 **Motion and interactivity** (all respect `prefers-reduced-motion` with a static fallback)
 - Lenis smooth scroll (off under reduced motion). Anchor links, side nav and the palette still jump correctly via `lib/scroll.ts`.
@@ -134,7 +134,7 @@ The owner asked to use his real photo, not pixel art of himself, and to drop the
 
 ## Pass 7 (voice, facts, Puffle Hub office)
 
-Copy, project cards, about and experience were revised from the owner's own context (no invented facts). 3dPé is first. Studeo MCP is named and described as a read-and-download-only MVP. Íris is framed as a demand-management agent. A clearly labelled in-progress project covers post-live chat analysis. Agent roles in the hub are now Claude Code (orchestrator), Grok (code review) and Codex (specialized agent).
+Copy, project cards, about and experience were revised from the owner's own context (no invented facts). Studeo MCP is named and described as a read-and-download-only MVP. Íris is framed as a demand-management agent. A clearly labelled in-progress project covers post-live chat analysis. Agent roles in the hub are now Claude Code (orchestrator), Grok (code review) and Codex (specialized agent).
 
 The Puffle Hub replay visual is an original pixel-art office: a penguin walks up to three round agent creatures, types commands like `@claude faz o plano`, and the addressed creature hops with a short reply. Click a creature to trigger its command. The art is original, in the site's blue/black palette, with a static frame under `prefers-reduced-motion`. No Club Penguin or Disney assets or names.
 
@@ -155,8 +155,14 @@ The Studeo desk animation was redrawn to match the owner's reference: a lumpy ti
 The page went from a long vertical scroll (about 6,500 px at 1440 wide) to five compact sections (about 3,400 px): Hero, Projects, Experience, About, Contact. The left side rail became a sticky top bar so content uses the full width (max 1360 px). The style, colors, fonts, pixel art, cursor interactions, the interactive background, the Puffle Hub office and the Studeo desk are unchanged.
 
 - Hero: name, title, one-line tagline and two buttons on the left; the photo terminal with a 3-line status feed on the right. Stat counters and the tech marquee were removed.
-- Projects: bento grid. Puffle Hub is the featured tile with the office animation, with Studeo MCP beside a compact pipeline tile for the live-stream project, and 3dPé and Íris as small tiles. Each tile has a one-line summary, 3-4 tags and a "details" button that opens the existing dialog with the full problem/built/result text. The separate Agent trace section is gone (it lives in the Puffle Hub tile).
+- Projects: bento grid. Puffle Hub is the featured tile with the office animation, with Studeo MCP beside a compact pipeline tile for the live-stream project, and compact tiles for Íris and the other projects. Each tile has a one-line summary, 3-4 tags and a "details" button that opens the existing dialog with the full problem/built/result text. The separate Agent trace section is gone (it lives in the Puffle Hub tile).
 - Experience: two columns on a horizontal timeline, with a "Daily stack" tag list beside it. Bullets that repeated the project tiles were shortened.
 - About: two columns, short text on the left and the "Off the keyboard" icon grid (now labelled) on the right. The duplicated photo badge was removed.
 - Contact: big title on the left, one line, email and buttons on the right.
 - Mobile stays a single column. On narrow screens the animation speech bubbles move out of the SVG into readable HTML captions.
+
+## Pass 11 (drop a client project name from the showcase)
+
+The client production platform is no longer a project card, and its name is gone from the site (copy, project data, modal, nav and command palette). The facts stay in Experience, under the Lughy (DB1 Group) internship, without the name: sole developer of a production client platform with 3,000+ users, from backend to frontend (Node.js, TypeScript, React, PostgreSQL).
+
+The Projects bento was rebalanced around the remaining four: Puffle Hub stays the large featured tile, Íris and Live-stream post-analysis stack beside it, and Studeo MCP spans the full width below with the desk animation.

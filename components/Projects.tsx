@@ -20,14 +20,14 @@ function Pipeline() {
   );
   const Arrow = () => (
     <li aria-hidden className="text-accent">
-      <span className="xl:hidden">→</span>
-      <span className="hidden text-center xl:block">↓</span>
+      <span className="hidden lg:block xl:hidden">→</span>
+      <span className="text-center lg:hidden xl:block">↓</span>
     </li>
   );
   return (
     <ol
       aria-label="Pipeline"
-      className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted xl:flex-col xl:items-stretch xl:gap-1"
+      className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[11px] text-muted lg:flex-row xl:flex-col xl:items-stretch xl:gap-1"
     >
       <Box>YouTube · Twitch · TikTok Shop chat</Box>
       <Arrow />
@@ -47,7 +47,6 @@ export default function Projects() {
     return { p: projects[i], i, open: () => setSel(id) };
   };
   const hub = at("puffle-hub");
-  const pe = at("3dpe");
   const iris = at("iris");
   const studeo = at("studeo-mcp");
   const live = at("live-analysis");
@@ -73,14 +72,16 @@ export default function Projects() {
         </StaggerItem>
 
         <StaggerItem className={`${cell} lg:col-span-5`}>
-          <ProjectTile p={pe.p} index={pe.i} onOpen={pe.open} onPreload={loadModal} />
-        </StaggerItem>
-        <StaggerItem className={`${cell} lg:col-span-5`}>
           <ProjectTile p={iris.p} index={iris.i} onOpen={iris.open} onPreload={loadModal} />
         </StaggerItem>
+        <StaggerItem className={`${cell} lg:col-span-5`}>
+          <ProjectTile p={live.p} index={live.i} onOpen={live.open} onPreload={loadModal}>
+            <Pipeline />
+          </ProjectTile>
+        </StaggerItem>
 
-        <StaggerItem className={`${cell} lg:col-span-12 xl:col-span-9`}>
-          <Tile id={`project-${studeo.p.id}`} tilt={false} className="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <StaggerItem className={`${cell} lg:col-span-12`}>
+          <Tile id={`project-${studeo.p.id}`} tilt={false} className="grid lg:grid-cols-[minmax(16rem,1fr)_minmax(0,2fr)]">
             <div className="flex flex-col p-5">
               <TileHead p={studeo.p} index={studeo.i} onOpen={studeo.open} onPreload={loadModal} />
               <TileFoot p={studeo.p} onOpen={studeo.open} onPreload={loadModal} />
@@ -91,11 +92,6 @@ export default function Projects() {
               </div>
             </div>
           </Tile>
-        </StaggerItem>
-        <StaggerItem className={`${cell} lg:col-span-12 xl:col-span-3`}>
-          <ProjectTile p={live.p} index={live.i} onOpen={live.open} onPreload={loadModal}>
-            <Pipeline />
-          </ProjectTile>
         </StaggerItem>
       </Stagger>
       <AnimatePresence>
