@@ -75,14 +75,18 @@ export function Scramble({
   );
 }
 
-/** Section title block (Fight Club title-card cut): scrambles once when scrolled into view. */
-export function ScrambleTitle({ n, children }: { n: string; children: string }) {
+/** Section header: "01 ——————" hairline divider with the index, then a scrambling title. */
+export function ScrambleTitle({ n, label, children }: { n: string; label?: string; children: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, { once: true, margin: "0px 0px -20% 0px" });
   return (
-    <div ref={ref} className="mb-8 border-y border-line py-3">
-      <span className="font-mono text-xs uppercase tracking-[0.3em] text-accent">{n}</span>
-      <h2 className="font-mono text-2xl font-bold uppercase tracking-tight sm:text-3xl">
+    <div ref={ref} className="mb-8">
+      <div className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.3em]">
+        <span className="text-accent">{n}</span>
+        <span aria-hidden className="h-px flex-1 bg-line" />
+        {label && <span className="hidden text-muted sm:inline">{label}</span>}
+      </div>
+      <h2 className="mt-4 font-mono text-2xl font-bold uppercase tracking-tight sm:text-3xl">
         <Scramble text={children} active={seen} duration={650} glitch />
       </h2>
     </div>

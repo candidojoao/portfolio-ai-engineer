@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as m from "framer-motion/m";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 import Robot, { ROBOT_NAMES, type RobotKind } from "./Robots";
@@ -35,11 +35,24 @@ export default function AgentTrace() {
   const reduced = usePrefersReducedMotion();
   const [phase, setPhase] = useState(-1); // -1 idle, PHASES.length = finished
   const [typed, setTyped] = useState(0);
-  const running = phase >= 0 && phase < PHASES.length;
-  const finished = phase >= PHASES.length;
+  const CHEER = PHASES.length - 1;
+  const active = phase >= 0 && phase < PHASES.length; // timers needed
+  const running = phase >= 0 && phase < CHEER; // button says "running…"
+  const finished = phase >= CHEER; // replay available while the cheer plays
+  const t0 = useRef(0);
+  const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
     if (!running) return;
+    const iv = window.setInterval(() => setElapsed(performance.now() - t0.current), 100);
+    return () => {
+      clearInterval(iv);
+      setElapsed(performance.now() - t0.current);
+    };
+  }, [running]);
+
+  useEffect(() => {
+    if (!active) return;
     const ph = PHASES[phase];
     const timers: number[] = [];
     let iv: number | undefined;
@@ -61,27 +74,29 @@ export default function AgentTrace() {
         }, 26);
       }
     } else if (ph.k === "pass") next(reduced ? 350 : 900);
-    else next(reduced ? 1600 : 2600);
+    else next(reduced ? 2000 : 2000); // cheer pose stays ~2s
     return () => {
       timers.forEach(clearTimeout);
       clearInterval(iv);
     };
-  }, [phase, running, reduced]);
+  }, [phase, active, reduced]);
 
-  const cur = running ? PHASES[phase] : null;
+  const cur = active ? PHASES[phase] : null;
   let sayIdx = -1;
   for (let i = Math.min(phase, PHASES.length - 1); i >= 0; i--) if (PHASES[i].k === "say") { sayIdx = i; break; }
   const say = sayIdx >= 0 ? (PHASES[sayIdx] as Extract<Phase, { k: "say" }>) : null;
   const shown = say ? (phase === sayIdx ? say.text.slice(0, typed) : say.text) : "";
   const typing = cur?.k === "say" && typed < cur.text.length;
   const speaker = cur?.k === "say" ? cur.who : -1;
-  const cheering = cur?.k === "cheer";
+  const cheering = active && PHASES[phase].k === "cheer";
   const bubbleAt = say ? POS[say.who] : POS[0];
 
   const stepStatus = (i: number) => {
     const idx = PHASES.findIndex((p) => p.k === "say" && p.step === i);
     return phase > idx ? "done" : phase === idx ? "running" : "idle";
   };
+
+  const stepsDone = phase < 0 ? 0 : finished ? steps.length : (say?.step ?? -1) + 1;
 
   return (
     <div className="border border-line bg-panel">
@@ -95,9 +110,14 @@ export default function AgentTrace() {
             puffle-hub <span className="text-accent">▸</span> control room
           </span>
         </span>
+        <span aria-hidden className="ml-auto shrink-0 font-mono text-[10px] tabular-nums text-muted sm:text-xs">
+          steps <span className="text-fg">{stepsDone}/{steps.length}</span> · <span className="text-fg">{(elapsed / 1000).toFixed(1)}s</span>
+        </span>
         <button
           type="button"
           onClick={() => {
+            t0.current = performance.now();
+            setElapsed(0);
             setTyped(0);
             setPhase(0);
           }}

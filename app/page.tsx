@@ -2,21 +2,26 @@ import SideNav from "@/components/SideNav";
 import AgentTrace from "@/components/AgentTrace";
 import Projects from "@/components/Projects";
 import Hero from "@/components/Hero";
-import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
+import TechMarquee from "@/components/TechMarquee";
+import Experience from "@/components/Experience";
+import PersonnelFile from "@/components/PersonnelFile";
+import Contact from "@/components/Contact";
+import { Reveal } from "@/components/Reveal";
 import { ScrambleTitle } from "@/components/Scramble";
-import { EMAIL, about, profile } from "@/lib/data";
+import { EMAIL, profile } from "@/lib/data";
 
-const sec = "border-t border-line px-4 py-16 sm:px-8 lg:px-0 lg:py-24";
+const sec = "relative px-4 pt-14 sm:px-8 lg:px-0 lg:pt-20";
 
 export default function Home() {
   return (
-    <div className="mx-auto max-w-6xl lg:flex lg:px-8">
+    <div className="mx-auto max-w-7xl lg:flex lg:px-8">
       <SideNav />
       <main className="min-w-0 flex-1">
         <Hero />
+        <TechMarquee />
 
         <section id="trace" className={sec}>
-          <ScrambleTitle n="01 / Agent trace">Puffle Hub, replayed</ScrambleTitle>
+          <ScrambleTitle n="01" label="Agent trace">Puffle Hub, replayed</ScrambleTitle>
           <Reveal>
             <p className="mb-6 max-w-xl text-muted">
               Claude Code, Codex and Grok run as specialized agents and hand work to each other. Press play to watch a
@@ -29,29 +34,23 @@ export default function Home() {
         </section>
 
         <section id="projects" className={sec}>
-          <ScrambleTitle n="02 / Case studies">Projects</ScrambleTitle>
+          <ScrambleTitle n="02" label="Case studies">Projects</ScrambleTitle>
           <Projects />
         </section>
 
-        <section id="about" className={sec}>
-          <ScrambleTitle n="03 / File: about.txt">About</ScrambleTitle>
-          <Stagger className="max-w-2xl space-y-4 text-lg leading-relaxed text-fg/90">
-            {about.map((p) => (
-              <StaggerItem key={p}>
-                <p>{p}</p>
-              </StaggerItem>
-            ))}
-          </Stagger>
+        <section id="experience" className={sec}>
+          <ScrambleTitle n="03" label="Experience">Experience</ScrambleTitle>
+          <Experience />
         </section>
 
-        <section id="contact" className={sec}>
-          <ScrambleTitle n="04 / Contact">Get in touch</ScrambleTitle>
-          <Reveal>
-            <p className="font-mono text-lg">
-              <span className="text-muted">email </span>
-              {EMAIL}
-            </p>
-          </Reveal>
+        <section id="about" className={sec}>
+          <ScrambleTitle n="04" label="Personnel file">About</ScrambleTitle>
+          <PersonnelFile />
+        </section>
+
+        <section id="contact" className={`${sec} pb-14 lg:pb-20`}>
+          <ScrambleTitle n="05" label="Contact">Contact</ScrambleTitle>
+          <Contact />
         </section>
 
         <footer className="border-t border-line px-4 py-10 font-mono text-xs text-muted sm:px-8 lg:px-0">

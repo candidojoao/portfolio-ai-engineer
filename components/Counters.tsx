@@ -27,21 +27,21 @@ function Counter({ value, suffix, label }: { value: number; suffix: string; labe
   }, [value, inView, reduced]);
 
   return (
-    <div ref={ref} className="border-l border-accent/60 pl-4">
-      <div className="font-mono text-3xl font-bold tabular-nums text-fg sm:text-4xl" aria-label={`${value.toLocaleString("en-US")}${suffix}`}>
+    <div ref={ref} className="border-l border-accent/60 pl-3 sm:pl-4">
+      <div className="font-mono text-2xl font-bold tabular-nums text-fg sm:text-4xl" aria-label={`${value.toLocaleString("en-US")}${suffix}`}>
         <span aria-hidden>
           {n.toLocaleString("en-US")}
           <span className="text-accent">{suffix}</span>
         </span>
       </div>
-      <div className="mt-1 text-sm text-muted">{label}</div>
+      <div className="mt-1 text-xs text-muted sm:text-sm">{label}</div>
     </div>
   );
 }
 
 export default function Counters() {
   return (
-    <div className="grid gap-6 sm:grid-cols-3">
+    <div className="grid grid-cols-3 gap-3 sm:gap-6">
       {stats.map((s) => (
         <Counter key={s.label} {...s} />
       ))}

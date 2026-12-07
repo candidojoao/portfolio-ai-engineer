@@ -3,51 +3,21 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import * as m from "framer-motion/m";
 import { AnimatePresence, useInView } from "framer-motion";
-import { Pixel, put } from "./pixel";
+import { Pixel } from "./pixel";
+import { BASE, Eyes, PAL } from "./jsprite";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 
-const PAL = {
-  g: "#c4cbd8", // headphone band
-  H: "#1c2330", // hair dark
-  h: "#323b4d", // hair
-  f: "#d9a27e", // skin
-  b: "#3b82ff",
-  s: "#3a4456",
-  u: "#0e131b", // hoodie
-  w: "#f2f5fa",
-  k: "#05070a",
-};
+const LINES = ["hi, I'm João", "press Ctrl+K", "try typing `refine` in the terminal"];
+const TOUCH_LINES = ["hi, I'm João", "tap Ctrl K up top", "tap Ctrl K, then try `refine`"];
 
-let BASE = [
-  "....gggggggg....",
-  "...gHHHHHHHHg...",
-  "..gHhhhhhhhhHg..",
-  "..bHhhhhhhhhHb..",
-  "..bhhhhhhhhhhb..",
-  "..bhffffffffhb..",
-  "..bffffffffffb..",
-  "..bffffffffffb..",
-  "..bffffffffffb..",
-  "..bffffffffffb..",
-  "...sssffffsss...",
-  "..ssuuuuuuuuss..",
-  ".suuuuuuuuuuuus.",
-  ".suuuuuuuuuuuus.",
-  ".suuuuuuuuuuuus.",
-  ".suuuuuuuuuuuus.",
-  ".suuuuuuuuuuuus.",
-  "..ssssssssssss..",
-];
-BASE = put(BASE, 13, 2, "bbbbbbbbbbbb"); // hoodie stripe
-BASE = put(BASE, 11, 6, "w..w"); // drawstrings
-BASE = put(BASE, 12, 6, "w..w");
-BASE = put(BASE, 15, 4, "ssssssss"); // pocket
-BASE = put(BASE, 9, 7, "ss"); // mouth
+const HAND = [".f.f.f..", ".f.f.f.f", ".ffffff.", ".ffffff.", "..ffff..", "...ff..."];
+const HAND_PAL = { f: "#d9a27e" };
+/** Tiny pixel hand, used instead of an emoji (emoji render as tofu on some systems). */
+function WaveGlyph() {
+  return <Pixel rows={HAND} pal={HAND_PAL} cols={8} className="px-wave mr-1.5 inline-block h-3.5 w-[18px] align-[-2px]" />;
+}
 
-const LINES = ["hi, I'm João 👋", "press Ctrl+K", "try typing `refine` in the terminal"];
-const TOUCH_LINES = ["hi, I'm João 👋", "tap Ctrl K up top", "tap Ctrl K, then try `refine`"];
-
-export default function JMascot() {
+export default function JMascot({ className = "h-[90px] w-[80px] lg:h-[144px] lg:w-[128px]" }: { className?: string }) {
   const reduced = usePrefersReducedMotion();
   const host = useRef<HTMLButtonElement>(null);
   const inView = useInView(host);
@@ -165,22 +135,7 @@ export default function JMascot() {
 
   const extra = (
     <>
-      {/* eyes */}
-      <rect x={4} y={6} width={3} height={2} fill={PAL.w} />
-      <rect x={9} y={6} width={3} height={2} fill={PAL.w} />
-      {blink ? (
-        <>
-          <rect x={4} y={6} width={3} height={2} fill={PAL.f} />
-          <rect x={9} y={6} width={3} height={2} fill={PAL.f} />
-          <rect x={4} y={7} width={3} height={1} fill={PAL.k} />
-          <rect x={9} y={7} width={3} height={1} fill={PAL.k} />
-        </>
-      ) : (
-        <>
-          <rect x={4 + eye.x} y={6 + eye.y} width={1} height={1} fill={PAL.k} />
-          <rect x={9 + eye.x} y={6 + eye.y} width={1} height={1} fill={PAL.k} />
-        </>
-      )}
+      <Eyes ex={eye.x} ey={eye.y} blink={blink} />
       {cheer && <rect x={6} y={9} width={4} height={1} fill={PAL.w} />}
       {/* arms */}
       {wave && !cheer && (
@@ -222,7 +177,7 @@ export default function JMascot() {
   );
 
   return (
-    <div className="absolute right-4 top-4 z-20 sm:right-8 lg:right-0 lg:top-6">
+    <div className="relative z-20 inline-block">
       <button
         ref={host}
         type="button"
@@ -238,7 +193,7 @@ export default function JMascot() {
           animate={cheer ? { y: [0, -10, 0] } : { y: 0 }}
           transition={cheer ? { duration: 0.45, repeat: 4 } : { duration: 0.2 }}
         >
-          <Pixel rows={BASE} pal={PAL} cols={16} extra={extra} className="px-bob h-[54px] w-[48px] sm:h-[63px] sm:w-[56px]" />
+          <Pixel rows={BASE} pal={PAL} cols={16} extra={extra} className={`px-bob ${className}`} />
         </m.span>
       </button>
       <AnimatePresence>
@@ -246,14 +201,15 @@ export default function JMascot() {
           <m.div
             key={say}
             role="status"
-            initial={{ opacity: 0, scale: 0.9, x: 6 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
+            initial={{ opacity: 0, scale: 0.9, y: 6 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.18 }}
-            className="pointer-events-none absolute right-full top-1 mr-2 w-max max-w-[10.5rem] origin-right border border-accent/60 bg-[#05070a] px-2.5 py-1.5 font-mono text-[11px] leading-snug text-fg sm:max-w-[13rem] sm:text-xs"
+            className="pointer-events-none absolute bottom-full left-0 z-30 mb-3 w-max max-w-[15rem] origin-bottom-left border border-accent/60 bg-[#05070a] px-2.5 py-1.5 font-mono text-[11px] leading-snug text-fg sm:text-xs"
           >
+            {say.startsWith("hi,") && <WaveGlyph />}
             {say}
-            <span aria-hidden className="absolute -right-[5px] top-3 h-2 w-2 rotate-45 border-r border-t border-accent/60 bg-[#05070a]" />
+            <span aria-hidden className="absolute -bottom-[5px] left-6 h-2 w-2 rotate-45 border-b border-r border-accent/60 bg-[#05070a]" />
           </m.div>
         )}
       </AnimatePresence>

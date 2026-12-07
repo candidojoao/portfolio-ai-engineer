@@ -78,6 +78,37 @@ export const sections = [
   { id: "top", label: "Home" },
   { id: "trace", label: "Agent trace" },
   { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
+];
+
+export const techStack = [
+  "TypeScript", "JavaScript", "Node.js", "Express", "React", "PostgreSQL", "Knex",
+  "n8n", "Claude API", "MCP", "Claude Code", "Docker", "Azure DevOps", "Git",
+];
+
+export const experience = [
+  {
+    when: "Feb 2026 — now",
+    role: "Software Developer Intern",
+    org: "DB1 Group (Lughy)",
+    bullets: [
+      "Sole developer of 3dPé, a production platform with 3,000+ users (Node.js, Express, Knex, PostgreSQL, React, TypeScript).",
+      "Co-built Íris, an n8n + Claude API assistant running in 4 client projects.",
+    ],
+  },
+  {
+    when: "2024 — 2027",
+    role: "B.Sc. Software Engineering",
+    org: "UniCesumar",
+    bullets: ["Started programming in C. Graduating in the 2nd semester of 2027."],
+  },
+];
+
+export const statusFeed = [
+  "> status: shipping",
+  "> stack: TypeScript · Node.js · n8n · Claude API · MCP",
+  "> location: Brazil (UTC-3), remote",
+  "> currently: Software Developer Intern @ DB1 Group",
 ];

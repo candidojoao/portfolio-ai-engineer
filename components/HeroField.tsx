@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 
 const GAP = 30;
-const R = 170;
+const R_FINE = 170;
 
 /** Dim blue dot grid + faint "macrodata" digits that bulge and grow near the pointer. */
 export default function HeroField() {
@@ -15,6 +15,9 @@ export default function HeroField() {
     const canvas = ref.current!;
     const host = canvas.parentElement!;
     const ctx = canvas.getContext("2d")!;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const R = coarse ? 0 : R_FINE; // touch: no bulge
+    const dim = coarse ? 0.3 : 1;
     let w = 0, h = 0, dpr = 1, cols = 0, rows = 0;
     let digits: Uint8Array;
     let layer: HTMLCanvasElement | null = null;
@@ -47,7 +50,7 @@ export default function HeroField() {
       l.font = "10px ui-monospace, monospace";
       l.textAlign = "center";
       l.textBaseline = "middle";
-      l.fillStyle = "rgba(120,160,255,0.1)";
+      l.fillStyle = `rgba(120,160,255,${0.1 * dim})`;
       for (let j = 0; j < rows; j++)
         for (let i = 0; i < cols; i++) l.fillText(String(digits[j * cols + i]), i * GAP + GAP / 2, j * GAP + GAP / 2);
       draw(0);
@@ -57,7 +60,7 @@ export default function HeroField() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
       if (layer) ctx.drawImage(layer, 0, 0, w, h);
-      if (!reduced) {
+      if (!reduced && !coarse) {
         if (!real) {
           // ambient wandering point (touch / before first mouse move)
           tx = w * (0.5 + 0.35 * Math.sin(t / 2300));
@@ -66,7 +69,7 @@ export default function HeroField() {
         mx += (tx - mx) * 0.14;
         my += (ty - my) * 0.14;
       }
-      ctx.fillStyle = "rgba(59,130,255,0.32)";
+      ctx.fillStyle = `rgba(59,130,255,${0.32 * dim})`;
       const near: number[] = [];
       for (let j = 0; j < rows; j++) {
         for (let i = 0; i < cols; i++) {
@@ -101,10 +104,10 @@ export default function HeroField() {
     const loop = (t: number) => {
       raf = 0;
       draw(t);
-      if (!reduced && visible && tabVisible) raf = requestAnimationFrame(loop);
+      if (!reduced && !coarse && visible && tabVisible) raf = requestAnimationFrame(loop);
     };
     const kick = () => {
-      if (!reduced && visible && tabVisible && !raf) raf = requestAnimationFrame(loop);
+      if (!reduced && !coarse && visible && tabVisible && !raf) raf = requestAnimationFrame(loop);
     };
 
     const ro = new ResizeObserver(size);
@@ -135,7 +138,7 @@ export default function HeroField() {
       real = false;
     };
     document.addEventListener("visibilitychange", vis);
-    if (!reduced) {
+    if (!reduced && !coarse) {
       window.addEventListener("pointermove", move, { passive: true });
       document.documentElement.addEventListener("pointerleave", leave);
     }
@@ -154,7 +157,7 @@ export default function HeroField() {
     <canvas
       ref={ref}
       aria-hidden
-      className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]"
+      className="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,#000_55%,transparent)] [@media(pointer:coarse)]:[mask-image:linear-gradient(to_bottom,rgba(0,0,0,.35),rgba(0,0,0,.1)_60%,transparent)]"
     />
   );
 }

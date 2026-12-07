@@ -66,3 +66,17 @@ framework preset "Next.js", no environment variables needed. Work is on branch `
 - `tsc --noEmit` is clean and the build passes (checked via `~/pf-tools/build-check.sh`).
 - Screenshots checked at 1440x900 and 375x812.
 - The system emoji in the mascot's first line ("hi, I'm João 👋") rendered as a box in headless Chromium because that environment has no emoji font. It should show normally in a real browser.
+
+## Pass 2 (layout & story)
+
+- **Hero:** two columns at >=1024px. Left: huge title-card name (`João Paulo` / outlined blue `CANDIDO`, tight tracking), title, tagline, counters, buttons. Right: a CRT-style "terminal 01" card (scanlines, vignette) with the 128px J mascot at a tiny desk next to a pixel monitor, plus a status feed that types and cycles four lines (status, stack, location, currently). The mascot keeps eye-follow, wave, speech bubble and the 5-click Santos scarf; the corner version is gone. On mobile the same panel sits compact under the text.
+- **No emoji:** the 👋 is now a tiny pixel hand glyph (`WaveGlyph` in `JMascot.tsx`).
+- **Canvas grid:** on `pointer: coarse` it is ~70% dimmer, has no bulge or animation, and is masked out toward the bottom. A dark gradient sits behind the hero text on all devices, and on desktop it dims the area behind the headline.
+- **Dividers:** one system. Sections have no borders; each starts with a `01 ———— label` hairline header. Rhythm is `pt-20` desktop / `pt-14` mobile. Footer keeps a single top hairline.
+- **Tech marquee** between hero and trace: only the 14 listed technologies, pauses on hover, static and wrapped under reduced motion (`TechMarquee.tsx`).
+- **Experience** section (nav, palette, `sections`): vertical line draws with scroll (framer `useScroll`), nodes light blue as they enter view. Content comes only from the supplied facts (`lib/data.ts`).
+- **About** is a "personnel file": ID badge (pixel J portrait, employee / department / clearance, CSS barcode) beside the first two paragraphs, then an "Off the keyboard" row of four original pixel icons (striped jersey, crosshair, ball with boost flame, film reel) with tooltips and a single bounce on hover.
+- **Contact:** huge "LET'S BUILD SOMETHING." that scrambles on reveal, magnetic "copy email" (copies `EMAIL`, shows a "copied" toast, `EMAIL_PLACEHOLDER` kept), plus GitHub / LinkedIn / CV buttons.
+- **Agent trace:** the button switches to "↻ replay" as soon as the last step finishes, while the cheer pose plays for 2s; "running…" can no longer stick (timers key off a single `active` flag). Header shows `steps n/4 · elapsed`.
+- **Intro:** <900ms boot cut (blue cursor blinks, `jpc://` types, hard cut). Skippable by key or click, first visit per session only (`sessionStorage`), disabled under reduced motion; gated by a tiny inline script plus a CSS failsafe, hidden without JS.
+- Page container widened to `max-w-7xl`. First-load JS 145 kB. Verified with `tsc --noEmit`, `build-check.sh` and Playwright screenshots at 1440x900 and 375x812 (no horizontal overflow at 375px).
