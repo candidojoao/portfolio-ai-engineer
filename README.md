@@ -21,7 +21,7 @@ npm run build && npm start
 | Links, copy, projects, experience | `lib/data.ts` |
 | Terminal commands | `lib/terminal.ts` |
 
-The Open Graph image (`app/opengraph-image.tsx`) and the favicon (`app/icon.tsx`) are generated at build time.
+The Open Graph image is the static file `app/opengraph-image.jpg` (photo + name). The favicon is `app/icon.png`, a simple blue J — not a face. The portrait photo lives at `public/images/joao.jpg`.
 
 ## Deploy to Vercel
 

@@ -121,3 +121,12 @@ Replaced the code-drawn mini João with the pixel-art portrait the owner approve
 - Sprites live in `public/characters/` (idle, blink, Santos scarf, scarf+blink), drawn at 128×123 from the approved 1024×1024 bust with the black background removed and nearest-neighbor / box sampling.
 - Used in the hero TERMINAL 01 scene, the About badge, and the contact-corner peek. Favicon and Open Graph image now use the same portrait (static `app/icon.png` and `app/opengraph-image.png`).
 - Kept blinking, a subtle head-tilt toward the cursor (instead of moving pupils on this denser sprite), waving, the idle hint, the 5-click / `santos` scarf, and `prefers-reduced-motion` fallbacks.
+
+
+## Pass 6 (real photograph)
+
+The owner asked to use his real photo, not pixel art of himself, and to drop the Santos scarf.
+
+- Removed every pixel-art João: `JoaoPortrait`, `JMascot`, `ContactPeek`, the 5-click / `santos` scarf easter egg, `public/characters/joao-*`, and the unused `lib/jSprite.ts` / `lib/pixelJ.tsx` / `components/jsprite.tsx`. The Puffle Hub agent-trace robots (Grok, Claude Code, Codex) and the rest of the site's interactivity are unchanged.
+- A real photograph now sits in the hero TERMINAL 01 panel and in the About personnel-file badge, framed in the black/blue Lumon look with a very light scanline. The face stays natural; a blue duotone appears only on hover (skipped under `prefers-reduced-motion`). Served through `next/image` from `public/images/joao.jpg`.
+- Open Graph image: composed card with the photo, his name and title, on black/blue (`app/opengraph-image.jpg`). Favicon: a simple blue "J", not a face (`app/icon.png`).

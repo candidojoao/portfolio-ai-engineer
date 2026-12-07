@@ -1,7 +1,7 @@
 # Morning report
 
 ## What the site has now
-A single-page, dark "Severance / Fight Club terminal" portfolio: a hero with your name, counters and a CRT panel where a pixel J sits at a tiny desk; a tech marquee; the Puffle Hub agent trace with three robot mascots you can poke and replay; four case studies with a detail modal; an experience timeline; a "personnel file" About; and a Contact section where a small J peeks in from the corner. Ctrl+K (or `/`) opens a command palette with a hidden terminal (`help`, `whoami`, `santos`, `gg`, `rl`, `refine`...). It respects reduced-motion, is keyboard friendly (skip link, focus traps, Esc), and scores 98 / 100 / 100 / 100 on Lighthouse mobile (99 / 100 / 100 / 100 desktop).
+A single-page, dark "Severance / Fight Club terminal" portfolio: a hero with your name, counters and a CRT panel with a framed photograph; a tech marquee; the Puffle Hub agent trace with three robot mascots you can poke and replay; four case studies with a detail modal; an experience timeline; a "personnel file" About; and a Contact section. Ctrl+K (or `/`) opens a command palette with a hidden terminal (`help`, `whoami`, `gg`, `rl`, `refine`...). It respects reduced-motion, is keyboard friendly (skip link, focus traps, Esc), and scores 98 / 100 / 100 / 100 on Lighthouse mobile (99 / 100 / 100 / 100 desktop).
 
 ## Run it
 ```bash
