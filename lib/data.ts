@@ -1,0 +1,83 @@
+export const EMAIL = "EMAIL_PLACEHOLDER";
+
+export const profile = {
+  name: "João Paulo Candido",
+  title: "AI Automation & Software Engineer",
+  location: "Remote from Brazil (UTC-3)",
+  tagline: "Creativity and speed, wired together with AI.",
+  github: "https://github.com/candidojoao",
+  linkedin: "https://www.linkedin.com/in/joão-paulo-candido-2223a1304/",
+  cv: "/cv.pdf",
+};
+
+export const about = [
+  "I fell for AI because it's where creativity and speed finally meet. Puffle Hub is the clearest example: I took something I loved and turned it into a gamified hub where Claude Code, Codex and Grok run as specialized agents and work for me.",
+  "By day I'm a Software Developer Intern at DB1 Group and a Software Engineering student at UniCesumar. I've been hooked on computers since I was six. Logic first, AI-native, always shipping.",
+  "Off the keyboard: Santos FC, CS2, Rocket League, and 90s cult cinema (Fight Club, Pulp Fiction, Snatch).",
+];
+
+export const stats = [
+  { value: 3000, suffix: "+", label: "users on a production platform" },
+  { value: 4, suffix: "", label: "client projects running Íris" },
+  { value: 5, suffix: "k+", label: "LinkedIn views on Puffle Hub" },
+];
+
+export type Project = {
+  id: string;
+  name: string;
+  problem: string;
+  built: string;
+  stack: string[];
+  result: string;
+  href?: string;
+};
+
+export const projects: Project[] = [
+  {
+    id: "puffle-hub",
+    name: "Puffle Hub",
+    problem:
+      "Coding agents are powerful alone, but juggling them by hand means copy-pasting context from one tool to the next.",
+    built:
+      "A local multi-agent orchestration hub where Claude Code, Codex and Grok work as specialized agents, delegating tasks between each other, wrapped in a gamified interface.",
+    stack: ["Node.js", "MCP", "Claude Code", "Codex", "Grok"],
+    result: "5k+ views on LinkedIn.",
+    href: "https://github.com/candidojoao/puffle-hub",
+  },
+  {
+    id: "study-mcp",
+    name: "Study MCP server",
+    problem:
+      "University deadlines, grades and handouts live behind a platform that an AI assistant can't see.",
+    built:
+      "A read-only MCP server that connects Claude to my university platform: it checks deadlines and grades, then downloads and summarizes handouts.",
+    stack: ["MCP", "Claude"],
+    result: "Deadlines, grades and handout summaries one prompt away. Read-only by design.",
+  },
+  {
+    id: "iris",
+    name: "Íris",
+    problem:
+      "Project knowledge sits in the Azure DevOps Wiki while the day-to-day work happens in work items and Teams.",
+    built:
+      "An assistant I co-built with a colleague at work. It pulls the relevant wiki pages into the prompt, creates work items and notifies Teams.",
+    stack: ["n8n", "Claude API", "Azure DevOps Wiki", "Microsoft Teams"],
+    result: "Running in 4 client projects.",
+  },
+  {
+    id: "3dpe",
+    name: "3dPé",
+    problem: "A production platform that needed an engineer to own it end to end.",
+    built: "Sole developer: backend, database and frontend of the whole platform.",
+    stack: ["Node.js", "Express", "Knex", "PostgreSQL", "React", "TypeScript"],
+    result: "3,000+ users.",
+  },
+];
+
+export const sections = [
+  { id: "top", label: "Home" },
+  { id: "trace", label: "Agent trace" },
+  { id: "projects", label: "Projects" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
+];
