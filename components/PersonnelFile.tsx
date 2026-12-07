@@ -3,7 +3,7 @@
 import * as m from "framer-motion/m";
 import { about, profile } from "@/lib/data";
 import { Pixel } from "./pixel";
-import { BIG_STATIC, COLS, PAL } from "./jsprite";
+import JoaoPortrait from "./JoaoPortrait";
 import { Stagger, StaggerItem, Reveal } from "./Reveal";
 
 /* ---- original 15x15 pixel icons, painted procedurally ---- */
@@ -110,7 +110,7 @@ function Badge() {
     <div className="w-full max-w-[17rem] border border-accent/40 bg-[#05070a] p-4 shadow-[0_0_40px_-12px_rgba(59,130,255,.4)] lg:max-w-none">
       <div className="mx-auto mb-3 h-2 w-14 border border-line bg-bg" aria-hidden />
       <div className="mx-auto flex h-28 w-24 items-end justify-center border border-line bg-gradient-to-b from-accent/20 to-transparent">
-        <Pixel rows={BIG_STATIC.slice(0, 26)} pal={PAL} cols={COLS} className="h-[104px] w-[96px]" />
+        <JoaoPortrait className="h-[104px] w-auto" alt="João Paulo Candido, personnel file portrait" />
       </div>
       <dl className="mt-4 space-y-1.5 font-mono text-[11px] leading-snug">
         {[

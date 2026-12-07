@@ -4,12 +4,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import * as m from "framer-motion/m";
 import { AnimatePresence, useInView } from "framer-motion";
 import { Pixel } from "./pixel";
-import { BASE, COLS, Eyes, Mouth, PAL } from "./jsprite";
+import JoaoPortrait from "./JoaoPortrait";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 
 const LINES = ["hi, I'm João", "press Ctrl+K", "try typing `refine` in the terminal"];
 const TOUCH_LINES = ["hi, I'm João", "tap Ctrl K up top", "tap Ctrl K, then try `refine`"];
-const MAX_AUTO_LINES = 3; // after these the mascot only speaks when poked, or after 8s of idling
+const MAX_AUTO_LINES = 3;
 const IDLE_MS = 8000;
 
 const HAND = [".f.f.f..", ".f.f.f.f", ".ffffff.", ".ffffff.", "..ffff..", "...ff..."];
@@ -19,7 +19,11 @@ function WaveGlyph() {
   return <Pixel rows={HAND} pal={HAND_PAL} cols={8} className="px-wave mr-1.5 inline-block h-3.5 w-[18px] align-[-2px]" />;
 }
 
-export default function JMascot({ className = "h-[90px] w-[72px] sm:h-[120px] sm:w-[96px] lg:h-[180px] lg:w-[144px]" }: { className?: string }) {
+export default function JMascot({
+  className = "h-[110px] w-auto sm:h-[150px] lg:h-[200px]",
+}: {
+  className?: string;
+}) {
   const reduced = usePrefersReducedMotion();
   const host = useRef<HTMLButtonElement>(null);
   const inView = useInView(host);
@@ -29,7 +33,6 @@ export default function JMascot({ className = "h-[90px] w-[72px] sm:h-[120px] sm
   const [blink, setBlink] = useState(false);
   const [wave, setWave] = useState(false);
   const [cheer, setCheer] = useState(false);
-  const [talk, setTalk] = useState(false);
   const [scarf, setScarf] = useState(false);
   const [say, setSay] = useState<string | null>(null);
   const [lines, setLines] = useState(LINES);
@@ -38,9 +41,9 @@ export default function JMascot({ className = "h-[90px] w-[72px] sm:h-[120px] sm
   const auto = useRef(0);
   const idx = useRef(0);
   const clicks = useRef(0);
-  const sayTimer = useRef<number>(0);
-  const waveTimer = useRef<number>(0);
-  const cheerTimer = useRef<number>(0);
+  const sayTimer = useRef(0);
+  const waveTimer = useRef(0);
+  const cheerTimer = useRef(0);
 
   const speak = useCallback((text: string, ms = 3600) => {
     setSay(text);
@@ -64,7 +67,6 @@ export default function JMascot({ className = "h-[90px] w-[72px] sm:h-[120px] sm
     }
   }, []);
 
-  // idle for 8s while visible: nudge towards the palette (once per idle stretch)
   useEffect(() => {
     last.current = performance.now();
     let nudged = false;
@@ -85,25 +87,6 @@ export default function JMascot({ className = "h-[90px] w-[72px] sm:h-[120px] sm
     };
   }, [speak, touch]);
 
-  // mouth "talks" (1px change) for a moment while a bubble is up
-  useEffect(() => {
-    if (!say || reduced) return;
-    let n = 0;
-    const iv = window.setInterval(() => {
-      n++;
-      setTalk(n % 2 === 1);
-      if (n > 9) {
-        clearInterval(iv);
-        setTalk(false);
-      }
-    }, 130);
-    return () => {
-      clearInterval(iv);
-      setTalk(false);
-    };
-  }, [say, reduced]);
-
-  // eyes follow the cursor
   useEffect(() => {
     let raf = 0;
     const move = (e: PointerEvent) => {
@@ -126,13 +109,12 @@ export default function JMascot({ className = "h-[90px] w-[72px] sm:h-[120px] sm
     };
   }, []);
 
-  // blink
   useEffect(() => {
     let t: number;
     const loop = () => {
       t = window.setTimeout(() => {
         setBlink(true);
-        window.setTimeout(() => setBlink(false), 130);
+        window.setTimeout(() => setBlink(false), 140);
         loop();
       }, 2500 + Math.random() * 3000);
     };
@@ -140,7 +122,6 @@ export default function JMascot({ className = "h-[90px] w-[72px] sm:h-[120px] sm
     return () => clearTimeout(t);
   }, []);
 
-  // cycle lines while visible
   useEffect(() => {
     if (!inView) return;
     const tick = () => {
@@ -154,7 +135,6 @@ export default function JMascot({ className = "h-[90px] w-[72px] sm:h-[120px] sm
     };
   }, [inView, next]);
 
-  // terminal easter eggs (gg / defuse / rl)
   useEffect(() => {
     const onTerm = (e: Event) => {
       const d = (e as CustomEvent).detail;
@@ -200,43 +180,6 @@ export default function JMascot({ className = "h-[90px] w-[72px] sm:h-[120px] sm
     } else next();
   };
 
-  const arm = (x: number, up: boolean) => (
-    <g>
-      <rect x={x} y={up ? 15 : 15} width={3} height={7} fill={PAL.j} />
-      <rect x={x === 0 ? 0 : 23} y={15} width={1} height={7} fill={PAL.J} />
-      <rect x={x} y={14} width={3} height={1} fill={PAL.w} />
-      <rect x={x} y={11} width={3} height={3} fill={PAL.f} />
-      <rect x={x === 0 ? 2 : x} y={10} width={1} height={2} fill={PAL.f} />
-    </g>
-  );
-  const extra = (
-    <>
-      <Eyes ex={eye.x} ey={eye.y} blink={blink} />
-      <Mouth open={talk && !cheer} smile={cheer} />
-      {wave && !cheer && <g className={reduced ? "" : "px-wave"}>{arm(21, true)}</g>}
-      {cheer && (
-        <>
-          {arm(0, true)}
-          {arm(21, true)}
-        </>
-      )}
-      {/* Santos scarf: black and white stripes over the suit, around the neck, tail over the tie. No crest. */}
-      {scarf && (
-        <>
-          {[7, 8, 9, 10, 11, 12, 13, 14, 15, 16].map((x) => (
-            <rect key={`a${x}`} x={x} y={20} width={1} height={2} fill={x % 2 ? PAL.w : PAL.k} />
-          ))}
-          {[8, 9, 10, 11, 12, 13, 14, 15].map((x) => (
-            <rect key={`b${x}`} x={x} y={22} width={1} height={1} fill={x % 2 ? PAL.k : PAL.w} />
-          ))}
-          {[23, 24, 25, 26, 27, 28].map((y) => (
-            <rect key={y} x={12} y={y} width={3} height={1} fill={y % 2 ? PAL.k : PAL.w} />
-          ))}
-        </>
-      )}
-    </>
-  );
-
   return (
     <div className="relative z-20 inline-block">
       <button
@@ -254,7 +197,13 @@ export default function JMascot({ className = "h-[90px] w-[72px] sm:h-[120px] sm
           animate={cheer ? { y: [0, -10, 0] } : { y: 0 }}
           transition={cheer ? { duration: 0.45, repeat: 4 } : { duration: 0.2 }}
         >
-          <Pixel rows={BASE} pal={PAL} cols={COLS} extra={extra} className={`px-bob ${className}`} />
+          <JoaoPortrait
+            blink={blink}
+            scarf={scarf}
+            follow={reduced ? undefined : eye}
+            waving={!reduced && wave}
+            className={`px-bob ${className}`}
+          />
         </m.span>
       </button>
       <AnimatePresence>

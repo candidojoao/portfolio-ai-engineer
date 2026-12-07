@@ -113,3 +113,11 @@ All targets reached. First run before the fixes was mobile 86 / 96 / 100 / 100. 
 - **Behaviours kept:** eyes follow the cursor (brown pupils within the whites), blink, wave (suit sleeve + cuff + hand), cheer (`gg`/`defuse`), speech bubbles, idle hint, 5-click Santos scarf (now striped, worn over the suit and tie, no crest), reduced-motion static pose. New: the mouth does a 1px "talk" while a bubble is up (skipped under reduced motion).
 - **Fixes:** footer has `pb-24` on mobile and the contact peek also slides away when footer text is under it, so it no longer covers text. Agent-trace replay checked with Playwright: click play, "running…" at 1.5s, "↻ replay" at about 13.5s (not stuck).
 - Build: first-load JS 147 kB. Screenshots in `~/pf-tools/p4/`.
+
+
+## Pass 5 (approved portrait)
+
+Replaced the code-drawn mini João with the pixel-art portrait the owner approved.
+- Sprites live in `public/characters/` (idle, blink, Santos scarf, scarf+blink), drawn at 128×123 from the approved 1024×1024 bust with the black background removed and nearest-neighbor / box sampling.
+- Used in the hero TERMINAL 01 scene, the About badge, and the contact-corner peek. Favicon and Open Graph image now use the same portrait (static `app/icon.png` and `app/opengraph-image.png`).
+- Kept blinking, a subtle head-tilt toward the cursor (instead of moving pupils on this denser sprite), waving, the idle hint, the 5-click / `santos` scarf, and `prefers-reduced-motion` fallbacks.

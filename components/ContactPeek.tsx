@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as m from "framer-motion/m";
 import { AnimatePresence } from "framer-motion";
-import { Pixel } from "./pixel";
-import { PAL, SMALL, SMALL_COLS } from "./jsprite";
+import JoaoPortrait from "./JoaoPortrait";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 import { getLenis } from "@/lib/scroll";
 
@@ -97,23 +96,12 @@ export default function ContactPeek() {
             type="button"
             onClick={go}
             aria-label="Jump to the copy email button"
-            className="block h-[54px] w-[48px] cursor-pointer"
+            className="block h-[64px] w-[66px] cursor-pointer"
           >
-            <Pixel
-              rows={SMALL}
-              pal={PAL}
-              cols={SMALL_COLS}
-              className="h-full w-full"
-              extra={
-                <>
-                  {wave && (
-                    <g className={reduced ? "" : "px-wave"}>
-                      <rect x={13} y={10} width={3} height={3} fill={PAL.f} />
-                      <rect x={13} y={13} width={3} height={5} fill={PAL.j} />
-                    </g>
-                  )}
-                </>
-              }
+            <JoaoPortrait
+              waving={!reduced && wave}
+              className="h-full w-auto max-w-full"
+              alt="João waving from the corner"
             />
           </button>
         </m.div>
