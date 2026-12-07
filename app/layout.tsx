@@ -7,9 +7,9 @@ import { SITE_URL } from "@/lib/data";
 
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
-const TITLE = "João Paulo Candido · AI Automation & Software Engineer";
+const TITLE = "João Paulo Candido · Software Developer Intern, AI & Software Engineering";
 const DESC =
-  "Creativity and speed, wired together with AI. Portfolio of João Paulo Candido, AI Automation & Software Engineer, remote from Brazil.";
+  "João Paulo Candido — Software Developer Intern at Lughy (DB1 Group), from Maringá, Brazil. I take ideas off paper fast, and I build them with AI-assisted development (Claude Code). Open to junior software and AI engineering roles, including remote.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

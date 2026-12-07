@@ -130,3 +130,12 @@ The owner asked to use his real photo, not pixel art of himself, and to drop the
 - Removed every pixel-art João: `JoaoPortrait`, `JMascot`, `ContactPeek`, the 5-click / `santos` scarf easter egg, `public/characters/joao-*`, and the unused `lib/jSprite.ts` / `lib/pixelJ.tsx` / `components/jsprite.tsx`. The Puffle Hub agent-trace robots (Grok, Claude Code, Codex) and the rest of the site's interactivity are unchanged.
 - A real photograph now sits in the hero TERMINAL 01 panel and in the About personnel-file badge, framed in the black/blue Lumon look with a very light scanline. The face stays natural; a blue duotone appears only on hover (skipped under `prefers-reduced-motion`). Served through `next/image` from `public/images/joao.jpg`.
 - Open Graph image: composed card with the photo, his name and title, on black/blue (`app/opengraph-image.jpg`). Favicon: a simple blue "J", not a face (`app/icon.png`).
+
+
+## Pass 7 (voice, facts, Puffle Hub office)
+
+Copy, project cards, about and experience were revised from the owner's own context (no invented facts). 3dPé is first. Studeo MCP is named and described as a read-and-download-only MVP. Íris is framed as a demand-management agent. A clearly labelled in-progress project covers post-live chat analysis. Agent roles in the hub are now Claude Code (orchestrator), Grok (code review) and Codex (specialized agent).
+
+The Puffle Hub replay visual is an original pixel-art office: a penguin walks up to three round agent creatures, types commands like `@claude faz o plano`, and the addressed creature hops with a short reply. Click a creature to trigger its command. The art is original, in the site's blue/black palette, with a static frame under `prefers-reduced-motion`. No Club Penguin or Disney assets or names.
+
+The Studeo MCP section has an original pixel-art study desk: a tired yellow smiley at an old CRT, coffee steam rising, asking Claude about deadlines and materials in Portuguese. Claude answers with short read-only replies (listing a deadline, downloading a PDF) and states it does not do the coursework. The loop cycles three exchanges, blinks, and respects `prefers-reduced-motion`.

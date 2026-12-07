@@ -85,13 +85,26 @@ function reel() {
   return out(g);
 }
 
+function note() {
+  const g = grid(15, 15);
+  // original eighth-note, site palette
+  for (let y = 2; y <= 8; y++) g[y][10] = "b";
+  for (let x = 6; x <= 10; x++) g[2][x] = "b";
+  g[3][6] = "b"; g[3][7] = "b";
+  // heads
+  [[11, 5], [10, 4], [10, 5], [10, 6], [9, 5], [12, 5], [11, 4], [11, 6]].forEach(([y, x]) => (g[y][x] = "w"));
+  [[13, 9], [12, 8], [12, 9], [12, 10], [11, 9], [14, 9], [13, 8], [13, 10]].forEach(([y, x]) => (g[y][x] = "w"));
+  return out(g);
+}
+
 const IPAL = { w: "#f2f5fa", k: "#05070a", o: "#5b6880", b: "#3b82ff", s: "#3a4456" };
 
 const icons = [
   { label: "Santos FC", rows: jersey(), cols: 15 },
   { label: "CS2", rows: crosshair(), cols: 15 },
   { label: "Rocket League", rows: ball(), cols: 19 },
-  { label: "90s cult cinema", rows: reel(), cols: 15 },
+  { label: "Cult cinema & Severance", rows: reel(), cols: 15 },
+  { label: "From sertanejo to Limp Bizkit", rows: note(), cols: 15 },
 ];
 
 function Barcode() {
@@ -145,7 +158,7 @@ export default function PersonnelFile() {
               file: <span className="text-accent">about.txt</span> · status: active
             </p>
             <Stagger className="space-y-4 text-lg leading-relaxed text-fg/90">
-              {about.slice(0, 2).map((p) => (
+              {about.map((p) => (
                 <StaggerItem key={p}>
                   <p>{p}</p>
                 </StaggerItem>

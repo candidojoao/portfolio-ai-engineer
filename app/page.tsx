@@ -24,8 +24,8 @@ export default function Home() {
           <ScrambleTitle n="01" label="Agent trace">Puffle Hub, replayed</ScrambleTitle>
           <Reveal>
             <p className="mb-6 max-w-xl text-muted">
-              Claude Code, Codex and Grok run as specialized agents and hand work to each other. Press play to watch a
-              simulated task move through the hub.
+              A gamified AI office, inspired by a childhood game. Claude Code orchestrates, Grok reviews code, and Codex
+              works as a specialized agent. Press play — or click a creature — to watch a task move through the hub.
             </p>
           </Reveal>
           <Reveal delay={0.1}>

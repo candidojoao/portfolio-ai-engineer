@@ -45,7 +45,15 @@ export default function ProjectCard({
       onPointerLeave={reset}
     >
       <div className="relative">
-        <div className="font-mono text-xs text-muted">CASE {String(index + 1).padStart(2, "0")}</div>
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
+          <span>CASE {String(index + 1).padStart(2, "0")}</span>
+          {p.status === "in-progress" && (
+            <span className="border border-accent/60 px-1.5 py-0.5 uppercase tracking-widest text-accent">in progress</span>
+          )}
+          {p.status === "mvp" && (
+            <span className="border border-line px-1.5 py-0.5 uppercase tracking-widest text-muted">MVP</span>
+          )}
+        </div>
         <h3 className="mt-1 font-mono text-xl font-bold text-fg">
           <button
             type="button"
@@ -65,7 +73,7 @@ export default function ProjectCard({
           {(
             [
               ["Problem", p.problem],
-              ["Built", p.built],
+              [(p.builtTitle ?? "Built"), p.built],
               ["Result", p.result],
             ] as const
           ).map(([k, v]) => (

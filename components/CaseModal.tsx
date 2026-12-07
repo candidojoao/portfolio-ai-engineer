@@ -74,6 +74,12 @@ export default function CaseModal({ p, index, onClose }: { p: Project; index: nu
                 <div className="font-mono text-xs text-muted">CASE {String(index + 1).padStart(2, "0")}</div>
                 <h3 id="case-title" className="mt-1 font-mono text-2xl font-bold text-fg">
                   {p.name}
+                  {p.status === "in-progress" && (
+                    <span className="ml-2 align-middle font-mono text-xs uppercase tracking-widest text-accent">in progress</span>
+                  )}
+                  {p.status === "mvp" && (
+                    <span className="ml-2 align-middle font-mono text-xs uppercase tracking-widest text-muted">MVP</span>
+                  )}
                 </h3>
               </div>
               <button
@@ -89,7 +95,7 @@ export default function CaseModal({ p, index, onClose }: { p: Project; index: nu
               {(
                 [
                   ["Problem", p.problem],
-                  ["Built", p.built],
+                  [(p.builtTitle ?? "Built"), p.built],
                   ["Result", p.result],
                 ] as const
               ).map(([k, v]) => (

@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { AnimatePresence, LayoutGroup } from "framer-motion";
 import { projects } from "@/lib/data";
 import ProjectCard from "./ProjectCard";
+import StudeoDesk from "./StudeoDesk";
 import { Stagger, StaggerItem } from "./Reveal";
 
 const loadModal = () => import("./CaseModal");
@@ -20,6 +21,11 @@ export default function Projects() {
         {projects.map((p, i) => (
           <StaggerItem key={p.id} id={`project-${p.id}`}>
             <ProjectCard p={p} index={i} onOpen={() => setSel(p.id)} onPreload={loadModal} />
+            {p.id === "studeo-mcp" && (
+              <div className="mt-4">
+                <StudeoDesk />
+              </div>
+            )}
           </StaggerItem>
         ))}
       </Stagger>

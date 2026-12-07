@@ -35,7 +35,7 @@ export default function Contact() {
         <Scramble className="block" text="LET'S BUILD" active={seen} duration={800} />
         <Scramble className="block text-accent" text="SOMETHING." active={seen} delay={200} duration={900} />
       </p>
-      <p className="mt-6 max-w-lg text-lg text-muted">Email is the fastest way in.</p>
+      <p className="mt-6 max-w-lg text-lg text-muted">Looking for a junior software or AI engineering role — including remote and international. Email is the fastest way in.</p>
       <p className="mt-2 font-mono text-sm text-muted">{EMAIL}</p>
 
       <div className="relative mt-8 flex flex-wrap items-center gap-3 font-mono text-sm">

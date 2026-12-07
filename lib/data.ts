@@ -5,18 +5,18 @@ export const SITE_URL = "https://example.com";
 
 export const profile = {
   name: "João Paulo Candido",
-  title: "AI Automation & Software Engineer",
-  location: "Remote from Brazil (UTC-3)",
-  tagline: "Creativity and speed, wired together with AI.",
+  title: "Software Developer Intern · AI & Software Engineering",
+  location: "Maringá, Brazil (UTC-3) · open to remote",
+  tagline: "I take ideas off paper fast, and I build them with AI-assisted development (Claude Code).",
   github: "https://github.com/candidojoao",
   linkedin: "https://www.linkedin.com/in/joão-paulo-candido-2223a1304/",
   cv: "/cv.pdf",
 };
 
 export const about = [
-  "I fell for AI because it's where creativity and speed finally meet. Puffle Hub is the clearest example: I took something I loved and turned it into a gamified hub where Claude Code, Codex and Grok run as specialized agents and work for me.",
-  "By day I'm a Software Developer Intern at DB1 Group and a Software Engineering student at UniCesumar. I've been hooked on computers since I was six. Logic first, AI-native, always shipping.",
-  "Off the keyboard: Santos FC, CS2, Rocket League, and 90s cult cinema (Fight Club, Pulp Fiction, Snatch).",
+  "I'm João Paulo Candido, from Maringá, Paraná. I've been hooked on computers since I was six. I'm curious and hands-on: I get ideas off the page quickly, and I use AI tools every day — Claude Code, n8n, MCP — as part of how I work. That's AI-assisted development (Claude Code), used with intent.",
+  "By day I'm a Software Developer Intern at Lughy (DB1 Group), working at a junior level, and a Software Engineering student at UniCesumar (since February 2024, graduating in the second semester of 2027). I write structure and specs before I code, start with an MVP to see if an idea holds, and change course when the data isn't there. My English is advanced — I studied at a bilingual school, Saint Helena. I'm looking for junior software and AI engineering roles, including remote and international ones.",
+  "Puffle Hub is the clearest picture of how I like to build: I took something I loved, inspired by a childhood game, and turned it into a gamified AI office where each character is an agent. Technical work, with a playful touch.",
 ];
 
 export const stats = [
@@ -30,50 +30,65 @@ export type Project = {
   name: string;
   problem: string;
   built: string;
+  builtTitle?: string;
   stack: string[];
   result: string;
   href?: string;
+  status?: "mvp" | "in-progress";
 };
 
 export const projects: Project[] = [
+  {
+    id: "3dpe",
+    name: "3dPé",
+    problem: "A real production platform with thousands of users, and one developer to own it end to end.",
+    built:
+      "Sole developer of the full-stack platform: backend, database and frontend (Node.js, Express, Knex, TypeScript, React, PostgreSQL).",
+    stack: ["Node.js", "Express", "Knex", "TypeScript", "React", "PostgreSQL"],
+    result: "3,000+ users.",
+  },
   {
     id: "puffle-hub",
     name: "Puffle Hub",
     problem:
       "Coding agents are powerful alone, but juggling them by hand means copy-pasting context from one tool to the next.",
     built:
-      "A local multi-agent orchestration hub where Claude Code, Codex and Grok work as specialized agents, delegating tasks between each other, wrapped in a gamified interface.",
-    stack: ["Node.js", "MCP", "Claude Code", "Codex", "Grok"],
+      "A gamified AI office that runs locally, inspired by a childhood game. Each character is an agent: Claude Code as orchestrator, Grok for code review, and Codex as a specialized agent. It has a CLI, MCP so the agents can talk to each other, and design specs.",
+    stack: ["Node.js", "MCP", "CLI", "Claude Code", "Grok", "Codex"],
     result: "5k+ views on LinkedIn.",
     href: "https://github.com/candidojoao/puffle-hub",
   },
   {
-    id: "study-mcp",
-    name: "Study MCP server",
-    problem:
-      "University deadlines, grades and handouts live behind a platform that an AI assistant can't see.",
-    built:
-      "A read-only MCP server that connects Claude to my university platform: it checks deadlines and grades, then downloads and summarizes handouts.",
-    stack: ["MCP", "Claude"],
-    result: "Deadlines, grades and handout summaries one prompt away. Read-only by design.",
-  },
-  {
     id: "iris",
     name: "Íris",
-    problem:
-      "Project knowledge sits in the Azure DevOps Wiki while the day-to-day work happens in work items and Teams.",
+    problem: "Demand management was split across Azure DevOps and Teams, and the work of moving it along was manual.",
     built:
-      "An assistant I co-built with a colleague at work. It pulls the relevant wiki pages into the prompt, creates work items and notifies Teams.",
-    stack: ["n8n", "Claude API", "Azure DevOps Wiki", "Microsoft Teams"],
-    result: "Running in 4 client projects.",
+      "An AI agent for demand management that I co-built with a colleague at Lughy. It uses n8n and the Claude API, works with Azure DevOps, and notifies Teams.",
+    stack: ["n8n", "Claude API", "Azure DevOps", "Microsoft Teams"],
+    result: "Live in 4 client projects.",
   },
   {
-    id: "3dpe",
-    name: "3dPé",
-    problem: "A real production platform with thousands of users, and one developer to own it end to end.",
-    built: "Sole developer: backend, database and frontend of the whole platform.",
-    stack: ["Node.js", "Express", "Knex", "PostgreSQL", "React", "TypeScript"],
-    result: "3,000+ users.",
+    id: "studeo-mcp",
+    name: "Studeo MCP server",
+    problem:
+      "UniCesumar's learning platform, Studeo, is where my coursework lives, and an AI assistant shouldn't be able to do that work for me.",
+    built:
+      "An MCP server that connects Claude to Studeo. I kept it read-and-download only, on purpose: it supports studying without having AI do the coursework. It's an MVP, working in Claude Code and Claude Desktop.",
+    stack: ["MCP", "Claude Code", "Claude Desktop"],
+    result: "MVP, read-and-download only, by design.",
+    status: "mvp",
+  },
+  {
+    id: "live-analysis",
+    name: "Live-stream post-analysis",
+    problem:
+      "After a live, the chat is a pile of messages — and deciding what the next live should cover is still guesswork.",
+    built:
+      "An AI post-live analysis that reads live-stream chat (YouTube, Twitch, TikTok Shop) and produces a dashboard/CRM to help decide the next live. Event-driven microservices, starting from specs (SDD).",
+    builtTitle: "Plan",
+    stack: ["Event-driven microservices", "SDD"],
+    result: "In progress, starting from specs.",
+    status: "in-progress",
   },
 ];
 
@@ -95,23 +110,35 @@ export const experience = [
   {
     when: "Feb 2026 — now",
     role: "Software Developer Intern",
-    org: "DB1 Group (Lughy)",
+    org: "Lughy (DB1 Group) · junior level",
     bullets: [
-      "Sole developer of 3dPé, a production platform with 3,000+ users (Node.js, Express, Knex, PostgreSQL, React, TypeScript).",
-      "Co-built Íris, an n8n + Claude API assistant running in 4 client projects.",
+      "Sole developer of 3dPé, a production platform with 3,000+ users (Node.js, Express, Knex, TypeScript, React, PostgreSQL).",
+      "Co-built Íris, an AI agent for demand management (n8n + Claude API, Azure DevOps, Teams), live in 4 client projects.",
     ],
   },
   {
-    when: "2024 — 2027",
+    when: "Feb 2024 — 2nd semester 2027",
     role: "B.Sc. Software Engineering",
     org: "UniCesumar",
-    bullets: ["Started programming in C. Graduating in the 2nd semester of 2027."],
+    bullets: ["Started programming in C. Degree expected in the 2nd semester of 2027."],
   },
 ];
 
 export const statusFeed = [
   "> status: shipping",
   "> stack: TypeScript · Node.js · n8n · Claude API · MCP",
-  "> location: Brazil (UTC-3), remote",
-  "> currently: Software Developer Intern @ DB1 Group",
+  "> location: Maringá, Brazil (UTC-3)",
+  "> currently: intern @ Lughy (DB1 Group)",
+  "> looking: junior software & AI roles, remote",
+];
+
+export const tastes = [
+  { label: "Santos FC", detail: "Santos FC" },
+  { label: "CS2", detail: "Counter-Strike 2" },
+  { label: "Rocket League", detail: "Rocket League" },
+  {
+    label: "Cult cinema",
+    detail: "Tarantino, Nolan, Fincher, Guy Ritchie — Fight Club, Pulp Fiction, Se7en, Snatch, Kill Bill, Nolan's Batman trilogy. And Severance.",
+  },
+  { label: "Music", detail: "From sertanejo to Limp Bizkit" },
 ];
