@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/hooks";
-import { AGENTS, HubOfficeScene, type HubScene } from "./HubOffice";
+import { AGENTS, HubOfficeScene, PEN_END, PEN_START, type HubScene } from "./HubOffice";
 
 const steps = [
   { agent: "Claude Code", role: "orchestrates", log: "Reads the brief, splits it into tasks, and hands work to the other agents." },
@@ -27,9 +27,6 @@ const PHASES: Phase[] = [
   { k: "reply", who: 2, step: 2 },
   { k: "cheer" },
 ];
-
-const PEN_START = 18;
-const PEN_END = 168;
 
 export default function AgentTrace() {
   const reduced = usePrefersReducedMotion();
@@ -170,7 +167,7 @@ export default function AgentTrace() {
       return { penguinX: reduced ? PEN_END : PEN_START, walkFrame: 0, hop: null, bubble: reduced ? AGENTS[0].cmd : "" };
     }
     if (cur?.k === "walk") {
-      return { penguinX, walkFrame, hop: null, bubble: "" };
+      return { penguinX, walkFrame, walking: !reduced, hop: null, bubble: "" };
     }
     if (cur?.k === "cmd") {
       return {

@@ -139,3 +139,7 @@ Copy, project cards, about and experience were revised from the owner's own cont
 The Puffle Hub replay visual is an original pixel-art office: a penguin walks up to three round agent creatures, types commands like `@claude faz o plano`, and the addressed creature hops with a short reply. Click a creature to trigger its command. The art is original, in the site's blue/black palette, with a static frame under `prefers-reduced-motion`. No Club Penguin or Disney assets or names.
 
 The Studeo MCP section has an original pixel-art study desk: a tired yellow smiley at an old CRT, coffee steam rising, asking Claude about deadlines and materials in Portuguese. Claude answers with short read-only replies (listing a deadline, downloading a PDF) and states it does not do the coursework. The loop cycles three exchanges, blinks, and respects `prefers-reduced-motion`.
+
+## Pass 8 (hub office sprites)
+
+The office animation was redrawn with larger, original pixel sprites so the pixels read clearly (`shape-rendering: crispEdges`, `image-rendering: pixelated`). The three agent creatures follow the approved round fluffy design, recolored per agent (cyan, royal blue, and a dark grey body with blue tufts). The penguin is an original drawing in the same chunky front-facing style, wearing a blue / white / navy knit beanie with a pom-pom. Idle motion adds blinking, a gentle bob, wiggling tufts and a waddling walk. `prefers-reduced-motion` still freezes the scene. The Studeo desk animation is unchanged.
