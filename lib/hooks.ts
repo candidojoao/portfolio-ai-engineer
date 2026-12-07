@@ -13,6 +13,7 @@ function mq(query: string) {
   };
 }
 const reduced = mq("(prefers-reduced-motion: reduce)");
+const compact = mq("(max-width: 639px)");
 const fine = mq("(hover: hover) and (pointer: fine)");
 
 /** Hydration-safe: false on the server and first client render. */
@@ -21,4 +22,7 @@ export function usePrefersReducedMotion() {
 }
 export function useFinePointer() {
   return useSyncExternalStore(fine.subscribe, fine.get, () => false);
+}
+export function useCompact() {
+  return useSyncExternalStore(compact.subscribe, compact.get, () => false);
 }

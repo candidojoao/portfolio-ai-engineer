@@ -9,6 +9,8 @@ import { usePrefersReducedMotion } from "@/lib/hooks";
 
 const LINES = ["hi, I'm João", "press Ctrl+K", "try typing `refine` in the terminal"];
 const TOUCH_LINES = ["hi, I'm João", "tap Ctrl K up top", "tap Ctrl K, then try `refine`"];
+const MAX_AUTO_LINES = 3; // after these the mascot only speaks when poked, or after 8s of idling
+const IDLE_MS = 8000;
 
 const HAND = [".f.f.f..", ".f.f.f.f", ".ffffff.", ".ffffff.", "..ffff..", "...ff..."];
 const HAND_PAL = { f: "#d9a27e" };
@@ -17,10 +19,12 @@ function WaveGlyph() {
   return <Pixel rows={HAND} pal={HAND_PAL} cols={8} className="px-wave mr-1.5 inline-block h-3.5 w-[18px] align-[-2px]" />;
 }
 
-export default function JMascot({ className = "h-[90px] w-[80px] lg:h-[144px] lg:w-[128px]" }: { className?: string }) {
+export default function JMascot({ className = "h-[72px] w-[64px] sm:h-[90px] sm:w-[80px] lg:h-[144px] lg:w-[128px]" }: { className?: string }) {
   const reduced = usePrefersReducedMotion();
   const host = useRef<HTMLButtonElement>(null);
   const inView = useInView(host);
+  const inViewRef = useRef(false);
+  inViewRef.current = inView;
   const [eye, setEye] = useState({ x: 1, y: 0 });
   const [blink, setBlink] = useState(false);
   const [wave, setWave] = useState(false);
@@ -28,6 +32,9 @@ export default function JMascot({ className = "h-[90px] w-[80px] lg:h-[144px] lg
   const [scarf, setScarf] = useState(false);
   const [say, setSay] = useState<string | null>(null);
   const [lines, setLines] = useState(LINES);
+  const [touch, setTouch] = useState(false);
+  const last = useRef(0);
+  const auto = useRef(0);
   const idx = useRef(0);
   const clicks = useRef(0);
   const sayTimer = useRef<number>(0);
@@ -50,8 +57,32 @@ export default function JMascot({ className = "h-[90px] w-[80px] lg:h-[144px] lg
   }, [lines, speak]);
 
   useEffect(() => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) setLines(TOUCH_LINES);
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      setLines(TOUCH_LINES);
+      setTouch(true);
+    }
   }, []);
+
+  // idle for 8s while visible: nudge towards the palette (once per idle stretch)
+  useEffect(() => {
+    last.current = performance.now();
+    let nudged = false;
+    const bump = () => {
+      last.current = performance.now();
+      nudged = false;
+    };
+    const evs = ["pointermove", "pointerdown", "keydown", "scroll", "wheel", "touchstart"] as const;
+    evs.forEach((e) => window.addEventListener(e, bump, { passive: true }));
+    const iv = window.setInterval(() => {
+      if (nudged || !inViewRef.current || performance.now() - last.current < IDLE_MS) return;
+      nudged = true;
+      speak(touch ? "still there? tap Ctrl K" : "still there? try Ctrl+K", 5000);
+    }, 1000);
+    return () => {
+      evs.forEach((e) => window.removeEventListener(e, bump));
+      clearInterval(iv);
+    };
+  }, [speak, touch]);
 
   // eyes follow the cursor
   useEffect(() => {
@@ -93,8 +124,11 @@ export default function JMascot({ className = "h-[90px] w-[80px] lg:h-[144px] lg
   // cycle lines while visible
   useEffect(() => {
     if (!inView) return;
-    const first = window.setTimeout(next, 1800);
-    const iv = window.setInterval(next, 7500);
+    const tick = () => {
+      if (auto.current++ < MAX_AUTO_LINES) next();
+    };
+    const first = window.setTimeout(tick, 1800);
+    const iv = window.setInterval(tick, 7500);
     return () => {
       clearTimeout(first);
       clearInterval(iv);
@@ -105,6 +139,20 @@ export default function JMascot({ className = "h-[90px] w-[80px] lg:h-[144px] lg
   useEffect(() => {
     const onTerm = (e: Event) => {
       const d = (e as CustomEvent).detail;
+      if (d?.type === "wave") {
+        if (!inViewRef.current) return;
+        doWave();
+        speak("hi!", 2500);
+        return;
+      }
+      if (d?.type === "scarf") {
+        setScarf(true);
+        if (inViewRef.current) {
+          doWave();
+          speak("Santos FC, since forever.", 4500);
+        }
+        return;
+      }
       if (d?.type !== "cheer") return;
       setCheer(true);
       speak(d.say ?? "GG!", 3000);
@@ -113,7 +161,7 @@ export default function JMascot({ className = "h-[90px] w-[80px] lg:h-[144px] lg
     };
     window.addEventListener("term-event", onTerm);
     return () => window.removeEventListener("term-event", onTerm);
-  }, [speak]);
+  }, [speak, doWave]);
 
   useEffect(
     () => () => {

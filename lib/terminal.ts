@@ -7,10 +7,10 @@ export type TermResult = {
   cwd?: TermState["cwd"];
   open?: string;
   exit?: boolean;
-  event?: { type: "cheer"; say: string } | { type: "refine" };
+  event?: { type: "cheer"; say: string } | { type: "refine" } | { type: "wave" } | { type: "scarf" };
 };
 
-export const COMMANDS = ["help", "whoami", "ls", "cd", "cat", "cv", "contact", "clear", "refine", "gg", "defuse", "rl", "exit"];
+export const COMMANDS = ["help", "whoami", "ls", "cd", "cat", "cv", "contact", "clear", "refine", "gg", "defuse", "rl", "santos", "exit"];
 
 const rootFiles = ["about.txt", "projects/"];
 
@@ -50,16 +50,22 @@ export function run(raw: string, state: TermState): TermResult {
           "cv             open the CV",
           "contact        email and links",
           "clear          clear the screen",
-          "refine         ...",
           "exit           leave the terminal",
           "",
           "fun:",
           "gg | defuse    a CS2 moment",
           "rl             a Rocket League moment",
+          "santos         the other love",
+          "refine         ...",
         ],
       };
     case "whoami":
-      return { lines: [profile.name, `${profile.title} · ${profile.location}`, `"${profile.tagline}"`] };
+      return {
+        lines: [profile.name, `${profile.title} · ${profile.location}`, `"${profile.tagline}"`],
+        event: { type: "wave" },
+      };
+    case "santos":
+      return { lines: ["Santos FC. Peixe, since forever."], event: { type: "scarf" } };
     case "ls":
       return { lines: [entries(state.cwd).join("   ")] };
     case "cd": {

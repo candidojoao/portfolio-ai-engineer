@@ -28,7 +28,8 @@ function Counter({ value, suffix, label }: { value: number; suffix: string; labe
 
   return (
     <div ref={ref} className="border-l border-accent/60 pl-3 sm:pl-4">
-      <div className="font-mono text-2xl font-bold tabular-nums text-fg sm:text-4xl" aria-label={`${value.toLocaleString("en-US")}${suffix}`}>
+      <div className="font-mono text-2xl font-bold tabular-nums text-fg sm:text-4xl">
+        <span className="sr-only">{`${value.toLocaleString("en-US")}${suffix}`}</span>
         <span aria-hidden>
           {n.toLocaleString("en-US")}
           <span className="text-accent">{suffix}</span>

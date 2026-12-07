@@ -52,7 +52,7 @@ const fade = (d: number) => ({
 
 export default function Hero() {
   const reduced = usePrefersReducedMotion();
-  const base = reduced ? 0 : 1.45;
+  const base = reduced ? 0 : 0.9;
   const first = profile.name.replace(/\s+\S+$/, "");
   const last = (profile.name.split(" ").pop() ?? "").toUpperCase();
   return (
@@ -70,11 +70,12 @@ export default function Hero() {
             aria-label={profile.name}
             className="mt-4 font-mono text-[clamp(2.75rem,13vw,4.5rem)] font-extrabold leading-[0.92] tracking-[-0.06em] lg:text-[clamp(3rem,6vw,6rem)]"
           >
-            <Scramble className="block" text={first} delay={reduced ? 0 : 650} duration={900} />
+            <Scramble className="block" eager text={first} delay={reduced ? 0 : 300} duration={900} />
             <Scramble
               className="block text-transparent [-webkit-text-stroke:1.5px_#3b82ff] lg:[-webkit-text-stroke:2px_#3b82ff]"
               text={last}
-              delay={reduced ? 0 : 850}
+              eager
+              delay={reduced ? 0 : 500}
               duration={900}
             />
           </h1>
@@ -89,12 +90,12 @@ export default function Hero() {
           </m.div>
           <m.div className="rv mt-8 flex flex-wrap items-center gap-3 font-mono text-sm" {...fade(base + 0.36)}>
             <Magnetic>
-              <a href="#projects" className="block border border-accent bg-accent px-4 py-2 font-bold text-bg transition-colors hover:bg-transparent hover:text-accent">
+              <a href="#projects" className="flex min-h-10 items-center border border-accent bg-accent px-4 py-2 font-bold text-bg transition-colors hover:bg-transparent hover:text-accent">
                 See the work
               </a>
             </Magnetic>
             <Magnetic>
-              <a href={profile.cv} className="block border border-line px-4 py-2 transition-colors hover:border-accent hover:text-accent">
+              <a href={profile.cv} className="flex min-h-10 items-center border border-line px-4 py-2 transition-colors hover:border-accent hover:text-accent">
                 CV
               </a>
             </Magnetic>

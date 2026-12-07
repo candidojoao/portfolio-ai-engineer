@@ -40,7 +40,7 @@ export default function Contact() {
 
       <div className="relative mt-8 flex flex-wrap items-center gap-3 font-mono text-sm">
         <Magnetic>
-          <button type="button" onClick={copy} className="block border border-accent bg-accent px-5 py-3 font-bold text-bg transition-colors hover:bg-transparent hover:text-accent">
+          <button id="copy-email" type="button" onClick={copy} className="block border border-accent bg-accent px-5 py-3 font-bold text-bg transition-colors hover:bg-transparent hover:text-accent">
             copy email
           </button>
         </Magnetic>

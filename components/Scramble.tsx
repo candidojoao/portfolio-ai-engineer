@@ -15,6 +15,7 @@ export function Scramble({
   delay = 0,
   duration = 900,
   glitch = false,
+  eager = false,
   className = "",
 }: {
   text: string;
@@ -22,6 +23,8 @@ export function Scramble({
   delay?: number;
   duration?: number;
   glitch?: boolean;
+  /** Keep the real text visible before the scramble starts (for above-the-fold text: better LCP). */
+  eager?: boolean;
   className?: string;
 }) {
   const reduced = usePrefersReducedMotion();
@@ -66,10 +69,10 @@ export function Scramble({
 
   return (
     <span
-      aria-label={text}
-      className={`${className} ${phase === "pre" ? "scr-pre" : ""} ${glitch && phase === "run" ? "glitch" : ""}`}
+      className={`${className} ${phase === "pre" && !eager ? "scr-pre" : ""} ${glitch && phase === "run" ? "glitch" : ""}`}
       data-text={out}
     >
+      <span className="sr-only">{text}</span>
       <span aria-hidden>{out}</span>
     </span>
   );

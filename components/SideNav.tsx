@@ -23,7 +23,7 @@ export default function SideNav() {
     <>
       {/* mobile top bar */}
       <header className="sticky top-0 z-40 flex lg:hidden items-center justify-between border-b border-line bg-bg/95 px-4 py-3">
-        <a href="#top" className="font-mono text-sm text-accent">
+        <a href="#top" className="-my-2 flex min-h-10 items-center font-mono text-sm text-accent">
           jpc<span className="text-muted">://</span>
         </a>
         <OpenPalette />

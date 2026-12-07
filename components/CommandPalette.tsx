@@ -16,6 +16,8 @@ export default function CommandPalette() {
   const [sel, setSel] = useState(0);
   const [note, setNote] = useState("");
   const input = useRef<HTMLInputElement>(null);
+  const dialog = useRef<HTMLDivElement>(null);
+  const prevFocus = useRef<HTMLElement | null>(null);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -35,6 +37,20 @@ export default function CommandPalette() {
         e.preventDefault();
         setOpen(true);
       } else if (e.key === "Escape" && open) close();
+      else if (e.key === "Tab" && open && dialog.current) {
+        // focus trap
+        const f = [...dialog.current.querySelectorAll<HTMLElement>("input, button:not([disabled]), a[href]")];
+        if (!f.length) return;
+        const first = f[0], lastEl = f[f.length - 1];
+        const inside = dialog.current.contains(document.activeElement);
+        if (e.shiftKey && (document.activeElement === first || !inside)) {
+          e.preventDefault();
+          lastEl.focus();
+        } else if (!e.shiftKey && (document.activeElement === lastEl || !inside)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     const onOpen = () => setOpen(true);
     window.addEventListener("keydown", onKey);
@@ -48,6 +64,12 @@ export default function CommandPalette() {
   useEffect(() => {
     if (open && mode === "palette") input.current?.focus();
   }, [open, mode]);
+
+  // restore focus to whatever opened the palette
+  useEffect(() => {
+    if (open) prevFocus.current = document.activeElement as HTMLElement | null;
+    else prevFocus.current?.focus?.({ preventScroll: true });
+  }, [open]);
 
   const items: Item[] = useMemo(() => {
     const go = (hash: string) => () => {
@@ -98,6 +120,7 @@ export default function CommandPalette() {
       onMouseDown={(e) => e.target === e.currentTarget && close()}
     >
       <m.div
+        ref={dialog}
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
@@ -132,7 +155,7 @@ export default function CommandPalette() {
               aria-label="Search commands"
               className="w-full border-b border-line bg-transparent px-4 py-3 font-mono text-sm text-fg outline-none placeholder:text-muted"
             />
-            <ul className="max-h-[50vh] overflow-y-auto py-1" role="listbox" data-lenis-prevent>
+            <ul className="max-h-[50vh] overflow-y-auto py-1" role="listbox" aria-label="Commands" data-lenis-prevent>
               {filtered.map((it, i) => (
                 <li key={it.id} role="option" aria-selected={i === sel}>
                   <button

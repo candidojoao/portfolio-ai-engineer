@@ -8,6 +8,8 @@ import Robot, { ROBOT_NAMES, type RobotKind } from "./Robots";
 const KINDS: RobotKind[] = ["grok", "claude", "codex"];
 const POS = ["16.667%", "50%", "83.333%"];
 
+const POKE = ["I split the work.", "I build it.", "I review it."];
+
 const steps = [
   { agent: "Grok", role: "orchestrates", log: "Reads the brief, splits it into tasks, delegates the build." },
   { agent: "Claude Code", role: "builds", log: "Implements the feature across the codebase, runs the tests." },
@@ -40,6 +42,11 @@ export default function AgentTrace() {
   const running = phase >= 0 && phase < CHEER; // button says "running…"
   const finished = phase >= CHEER; // replay available while the cheer plays
   const t0 = useRef(0);
+  const [poke, setPoke] = useState<number | null>(null);
+  const [hop, setHop] = useState<{ i: number; n: number } | null>(null);
+  const pokeTimer = useRef<number>(0);
+  const hopTimer = useRef<number>(0);
+  const hopN = useRef(0);
   const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
@@ -81,6 +88,23 @@ export default function AgentTrace() {
     };
   }, [phase, active, reduced]);
 
+  useEffect(
+    () => () => {
+      clearTimeout(pokeTimer.current);
+      clearTimeout(hopTimer.current);
+    },
+    [],
+  );
+  const react = (i: number) => {
+    if (running) return; // the task is already driving the show
+    setHop({ i, n: ++hopN.current });
+    clearTimeout(hopTimer.current);
+    hopTimer.current = window.setTimeout(() => setHop(null), 500);
+    setPoke(i);
+    clearTimeout(pokeTimer.current);
+    pokeTimer.current = window.setTimeout(() => setPoke(null), 2600);
+  };
+
   const cur = active ? PHASES[phase] : null;
   let sayIdx = -1;
   for (let i = Math.min(phase, PHASES.length - 1); i >= 0; i--) if (PHASES[i].k === "say") { sayIdx = i; break; }
@@ -89,7 +113,8 @@ export default function AgentTrace() {
   const typing = cur?.k === "say" && typed < cur.text.length;
   const speaker = cur?.k === "say" ? cur.who : -1;
   const cheering = active && PHASES[phase].k === "cheer";
-  const bubbleAt = say ? POS[say.who] : POS[0];
+  const pokeOn = poke !== null && !running;
+  const bubbleAt = pokeOn ? POS[poke] : say ? POS[say.who] : POS[0];
 
   const stepStatus = (i: number) => {
     const idx = PHASES.findIndex((p) => p.k === "say" && p.step === i);
@@ -122,7 +147,7 @@ export default function AgentTrace() {
             setPhase(0);
           }}
           disabled={running}
-          className="shrink-0 border border-accent px-3 py-1.5 font-mono text-xs text-accent transition-colors hover:bg-accent hover:text-bg disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-accent"
+          className="min-h-10 shrink-0 border border-accent px-3 py-1.5 font-mono text-xs text-accent transition-colors hover:bg-accent hover:text-bg disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-accent"
         >
           {running ? "running…" : finished ? "↻ replay" : "▶ play"}
         </button>
@@ -150,26 +175,37 @@ export default function AgentTrace() {
             const active = speaker === i;
             return (
               <div key={k} className="flex flex-col items-center text-center">
-                <m.div
-                  className="h-14 w-14 sm:h-20 sm:w-20"
-                  style={{ filter: active || cheering ? "drop-shadow(0 0 8px rgba(59,130,255,.9))" : "none" }}
-                  animate={
-                    cheering
-                      ? { y: [0, -14, 0] }
-                      : active
-                        ? { y: [0, -8, 0] }
-                        : { y: 0 }
-                  }
-                  transition={
-                    cheering
-                      ? { duration: 0.5, repeat: 4, delay: i * 0.12 }
-                      : active
-                        ? { duration: 0.55, repeat: Infinity }
-                        : { duration: 0.2 }
-                  }
+                <button
+                  type="button"
+                  onClick={() => react(i)}
+                  onPointerEnter={(e) => e.pointerType === "mouse" && react(i)}
+                  aria-label={`${ROBOT_NAMES[k].name}: ${POKE[i]}`}
+                  className="block"
                 >
-                  <Robot kind={k} talk={active && typing} cheer={cheering} delay={i * 0.4} className="h-full w-full" />
-                </m.div>
+                  <m.div
+                    key={hop?.i === i ? `h${hop.n}` : "idle"}
+                    className="h-14 w-14 sm:h-20 sm:w-20"
+                    style={{ filter: active || cheering || (pokeOn && poke === i) ? "drop-shadow(0 0 8px rgba(59,130,255,.9))" : "none" }}
+                    animate={
+                      cheering
+                        ? { y: [0, -14, 0] }
+                        : active
+                          ? { y: [0, -8, 0] }
+                          : hop?.i === i && !reduced
+                            ? { y: [0, -12, 0] }
+                            : { y: 0 }
+                    }
+                    transition={
+                      cheering
+                        ? { duration: 0.5, repeat: 3, delay: i * 0.12 }
+                        : active
+                          ? { duration: 0.55, repeat: Infinity }
+                          : { duration: 0.3 }
+                    }
+                  >
+                    <Robot kind={k} talk={(active && typing) || (pokeOn && poke === i)} cheer={cheering} delay={i * 0.4} className="h-full w-full" />
+                  </m.div>
+                </button>
                 <div className={`mt-2 border px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider sm:px-2 sm:text-xs ${active ? "border-accent text-accent" : "border-line text-muted"}`}>
                   {ROBOT_NAMES[k].name}
                 </div>
@@ -186,7 +222,12 @@ export default function AgentTrace() {
             animate={{ left: bubbleAt }}
             transition={{ duration: reduced ? 0 : 0.35 }}
           />
-          {say ? (
+          {pokeOn ? (
+            <p>
+              <span className="text-accent">{ROBOT_NAMES[KINDS[poke]].name} ▸ </span>
+              <span className="text-fg">{POKE[poke]}</span>
+            </p>
+          ) : say ? (
             <p>
               <span className="text-accent">{ROBOT_NAMES[KINDS[say.who]].name} ▸ </span>
               <span className="text-fg">{shown}</span>

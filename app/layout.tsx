@@ -1,16 +1,24 @@
 import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import CommandPalette from "@/components/CommandPalette";
 import Intro from "@/components/Intro";
 import Providers from "@/components/Providers";
+import { SITE_URL } from "@/lib/data";
 
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
+const TITLE = "João Paulo Candido · AI Automation & Software Engineer";
+const DESC =
+  "Creativity and speed, wired together with AI. Portfolio of João Paulo Candido, AI Automation & Software Engineer, remote from Brazil.";
+
 export const metadata: Metadata = {
-  title: "João Paulo Candido · AI Automation & Software Engineer",
-  description:
-    "Creativity and speed, wired together with AI. Portfolio of João Paulo Candido, AI Automation & Software Engineer, remote from Brazil.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESC,
+  alternates: { canonical: "/" },
+  authors: [{ name: "João Paulo Candido" }],
+  openGraph: { type: "website", url: "/", title: TITLE, description: DESC, siteName: "João Paulo Candido", locale: "en_US" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESC },
 };
 export const viewport: Viewport = { themeColor: "#06080c" };
 
@@ -26,10 +34,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript>
           <style>{`.rv,.scr-pre{opacity:1!important;transform:none!important}#intro{display:none!important}`}</style>
         </noscript>
+        <a
+          href="#main"
+          className="fixed left-3 top-3 z-[120] -translate-y-24 border border-accent bg-bg px-4 py-2 font-mono text-sm text-accent focus:translate-y-0"
+        >
+          Skip to content
+        </a>
         <Intro />
         <Providers>
           {children}
-          <CommandPalette />
         </Providers>
         <div className="vignette" aria-hidden />
         <div className="grain" aria-hidden />

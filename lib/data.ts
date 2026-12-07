@@ -1,5 +1,8 @@
 export const EMAIL = "EMAIL_PLACEHOLDER";
 
+// TODO: set the real domain after deploying (used for canonical URL, Open Graph, robots and sitemap).
+export const SITE_URL = "https://example.com";
+
 export const profile = {
   name: "João Paulo Candido",
   title: "AI Automation & Software Engineer",

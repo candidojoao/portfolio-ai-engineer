@@ -92,6 +92,10 @@ html.intro-on #intro { display: flex; animation: intro-failsafe 0s 1.6s forwards
 .intro-cursor { display: inline-block; width: .55em; height: 1em; margin-left: 2px; vertical-align: -0.12em; background: #3b82ff; animation: blink .38s steps(1) infinite; }
 
 /* tech marquee */
+.marquee {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
 .marquee-track { animation: marquee 38s linear infinite; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
@@ -111,3 +115,5 @@ html.intro-on #intro { display: flex; animation: intro-failsafe 0s 1.6s forwards
 
 :focus-visible { outline: 2px solid #3b82ff; outline-offset: 2px; }
 [data-native-cursor] input:focus-visible { outline: none; }
+input, textarea { caret-color: #3b82ff; }
+.skip:focus { transform: none; }

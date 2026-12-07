@@ -3,26 +3,56 @@
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import { statusFeed } from "@/lib/data";
-import { usePrefersReducedMotion } from "@/lib/hooks";
+import { useCompact, usePrefersReducedMotion } from "@/lib/hooks";
 import { Pixel } from "./pixel";
 import JMascot from "./JMascot";
 
 const MON = [
   "gggggggggggggg",
-  "gKKKKKKKKKKKKg",
-  "gKbbbbbKKKKKKg",
-  "gKKKKKKKKKKKKg",
-  "gKbbbbbbbbKKKg",
-  "gKKKKKKKKKKKKg",
-  "gKbbbbbbKKKKKg",
-  "gKKKKKKKKKKKKg",
-  "gKbbKKKKKKKKKg",
-  "gKKKKKKKKKKKKg",
+  ...Array(9).fill("gKKKKKKKKKKKKg"),
   "gggggggggggggg",
   "......gg......",
   "....gggggg....",
 ];
+// code lines that appear on the little monitor: [row, width in px]
+const MON_LINES: [number, number][] = [[2, 5], [4, 8], [6, 6], [8, 3]];
 const MON_PAL = { g: "#3a4456", K: "#05070a", b: "#3b82ff" };
+
+/** The monitor: little code lines "type" themselves in, then the screen clears and starts over. */
+function Monitor() {
+  const reduced = usePrefersReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref);
+  const [n, setN] = useState(MON_LINES.length);
+  useEffect(() => {
+    if (reduced || !inView) return setN(MON_LINES.length);
+    let k = 0;
+    setN(0);
+    const iv = window.setInterval(() => {
+      k = (k + 1) % (MON_LINES.length + 3);
+      setN(Math.min(k, MON_LINES.length));
+    }, 650);
+    return () => clearInterval(iv);
+  }, [reduced, inView]);
+  return (
+    <div ref={ref} className="relative">
+      <Pixel
+        rows={MON}
+        pal={MON_PAL}
+        cols={14}
+        className="h-[62px] w-[67px] sm:h-[78px] sm:w-[84px] lg:h-[120px] lg:w-[130px]"
+        extra={
+          <>
+            {MON_LINES.slice(0, n).map(([y, w], i) => (
+              <rect key={i} x={2} y={y} width={w} height={1} fill="#3b82ff" />
+            ))}
+            {!reduced && n < MON_LINES.length && inView && <rect className="px-talk" x={2} y={MON_LINES[n][0]} width={1} height={1} fill="#f2f5fa" />}
+          </>
+        }
+      />
+    </div>
+  );
+}
 
 function Line({ s }: { s: string }) {
   const m = s.match(/^(> \w+:)(.*)$/);
@@ -41,6 +71,7 @@ function Feed() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref);
   const L = statusFeed;
+  const compact = useCompact();
   const [st, setSt] = useState({ i: L.length, c: 0 });
 
   useEffect(() => {
@@ -75,8 +106,9 @@ function Feed() {
   }, [reduced, inView, L]);
 
   return (
-    <div ref={ref} className="min-h-[8.5rem] space-y-1.5 px-4 py-3 font-mono text-xs leading-relaxed sm:text-[13px]" aria-label="Status feed">
+    <div ref={ref} className="min-h-[5.25rem] space-y-1 px-4 py-2.5 sm:min-h-[8.5rem] sm:space-y-1.5 sm:py-3 font-mono text-xs leading-relaxed sm:text-[13px]" aria-label="Status feed">
       {L.map((l, k) => {
+        if (compact && k < Math.min(st.i, L.length - 1) - 2) return null; // phones: only the last 3 lines
         const text = k < st.i ? l : k === st.i ? l.slice(0, st.c) : "";
         const live = k === st.i;
         return (
@@ -105,19 +137,12 @@ export default function LumonPanel() {
       </div>
 
       {/* scene */}
-      <div className="relative flex min-h-[200px] items-end justify-center gap-3 px-4 pb-[18px] pt-16 lg:min-h-[270px] lg:gap-6 lg:pt-20">
+      <div className="relative flex min-h-[150px] items-end justify-center gap-3 px-4 pb-[18px] pt-14 sm:min-h-[200px] sm:pt-16 lg:min-h-[270px] lg:gap-6 lg:pt-20">
         <div className="relative z-0">
           <JMascot />
         </div>
         <div className="relative z-[1] mb-[10px]">
-          <div className="relative">
-            <Pixel rows={MON} pal={MON_PAL} cols={14} className="h-[78px] w-[84px] lg:h-[120px] lg:w-[130px]" />
-            <span
-              aria-hidden
-              className="px-talk absolute bg-white"
-              style={{ left: "35.7%", top: "61.5%", width: "7%", height: "7.7%" }}
-            />
-          </div>
+          <Monitor />
         </div>
         {/* desk */}
         <div aria-hidden className="absolute inset-x-4 bottom-0 z-[2]">

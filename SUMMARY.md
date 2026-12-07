@@ -80,3 +80,29 @@ framework preset "Next.js", no environment variables needed. Work is on branch `
 - **Agent trace:** the button switches to "↻ replay" as soon as the last step finishes, while the cheer pose plays for 2s; "running…" can no longer stick (timers key off a single `active` flag). Header shows `steps n/4 · elapsed`.
 - **Intro:** <900ms boot cut (blue cursor blinks, `jpc://` types, hard cut). Skippable by key or click, first visit per session only (`sessionStorage`), disabled under reduced motion; gated by a tiny inline script plus a CSS failsafe, hidden without JS.
 - Page container widened to `max-w-7xl`. First-load JS 145 kB. Verified with `tsc --noEmit`, `build-check.sh` and Playwright screenshots at 1440x900 and 375x812 (no horizontal overflow at 375px).
+
+## Pass 3 (delight & QA)
+
+**Characters**
+- Agent mascots (Grok, Claude Code, Codex): hover or tap while idle makes one hop and its role line appears in the trace bubble ("I split the work." / "I build it." / "I review it."). They are real buttons with aria-labels. Eyes blink on a 2-frame cycle with a different rhythm per robot. Replay always ends in "↻ replay", all three cheer for ~2s, counter reads 4/4 (verified in Playwright at 1440, 375 and 390: replay appears about 8.8s after play).
+- J mascot: periodic blink kept; the little monitor now "types" code lines in a loop (only while in view); after 8s without input it says "still there? try Ctrl+K" ("tap Ctrl K" on touch). Auto-cycling lines stop after three so the idle line is not drowned out.
+- Contact peek: a 48px J slides up from the bottom-right when Contact is on screen, waves, shows "let's talk", and a click scrolls to and focuses "copy email". It slides away when you leave the section, or whenever a button/link is underneath it (so it never covers buttons at 375px).
+- Terminal: `whoami` also waves the hero mascot (if visible); `help` lists gg / defuse / rl / santos / refine under "fun"; `santos` prints "Santos FC. Peixe, since forever." and puts the scarf on.
+- Reduced motion: static poses, no hops, no wave animation, no monitor typing, peek appears with a fade. Verified with `reducedMotion: 'reduce'`: no infinite animations, no rAF loop, no intro, no marquee.
+
+**Mobile**: the "terminal 01" panel is compact under 640px (smaller scene, feed shows the last 3 lines, no tall empty area). Tech marquee has edge fade masks. Checked 375 and 390: no horizontal overflow; tap targets are now >= 40px (hero buttons, play, palette button, repo link, footer links; project cards are fully clickable).
+
+**A11y / SEO / perf**
+- Skip-to-content link, focus trap + focus restore in the palette (modal already trapped), Esc closes both, `aria-label`s on spans/divs removed in favour of sr-only text, palette button label now includes its visible text. Native caret and `caret-color` kept in inputs.
+- Title/description, canonical, Open Graph + Twitter card, generated OG image and pixel-J favicon, `robots.ts`, `sitemap.ts`. `SITE_URL` is `https://example.com` with a TODO in `lib/data.ts`.
+- Command palette (and with it the terminal) and the contact peek are lazy-loaded. Hero name no longer waits for JS to be visible (LCP 3.5s to 0.9s on mobile).
+- First-load JS for `/`: 146 kB. No dead files or unused dependencies found.
+
+**Lighthouse** (production build on :3100, headless Chromium, default throttling for mobile)
+
+| | Performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- |
+| Mobile | 98 | 100 | 100 | 100 |
+| Desktop | 99 | 100 | 100 | 100 |
+
+All targets reached. First run before the fixes was mobile 86 / 96 / 100 / 100. Run against localhost, so real-network numbers will differ a little.

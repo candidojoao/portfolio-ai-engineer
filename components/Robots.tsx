@@ -71,7 +71,7 @@ export const ROBOT_NAMES: Record<RobotKind, { name: string; role: string }> = {
   codex: { name: "Codex", role: "reviewer" },
 };
 
-/** 16x16 pixel robot. Two-frame bob and blink are CSS; `talk` flickers a mouth, `cheer` raises both arms. */
+/** 16x16 pixel robot. Two-frame bob and a two-frame blink (eyes squash) are CSS; `talk` flickers a mouth, `cheer` raises both arms. */
 export default function Robot({
   kind,
   className = "",
@@ -95,7 +95,7 @@ export default function Robot({
       style={{ animationDelay: `${delay}s` }}
       extra={
         <>
-          <g className="px-blink">
+          <g className="px-blink" style={{ animationDelay: `${delay * 1.7}s`, animationDuration: `${3.4 + delay}s` }}>
             <rect x={5} y={5} width={2} height={2} fill={talk ? PAL.w : PAL.b} />
             <rect x={9} y={5} width={2} height={2} fill={talk ? PAL.w : PAL.b} />
           </g>

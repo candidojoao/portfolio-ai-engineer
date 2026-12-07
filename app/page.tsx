@@ -16,7 +16,7 @@ export default function Home() {
   return (
     <div className="mx-auto max-w-7xl lg:flex lg:px-8">
       <SideNav />
-      <main className="min-w-0 flex-1">
+      <main id="main" tabIndex={-1} className="min-w-0 flex-1 outline-none">
         <Hero />
         <TechMarquee />
 
@@ -55,10 +55,10 @@ export default function Home() {
 
         <footer className="border-t border-line px-4 py-10 font-mono text-xs text-muted sm:px-8 lg:px-0">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            <li><a className="hover:text-accent" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a className="hover:text-accent" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-            <li><a className="hover:text-accent" href={profile.cv}>CV</a></li>
-            <li>{EMAIL}</li>
+            <li><a className="inline-flex min-h-10 min-w-10 items-center hover:text-accent" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a className="inline-flex min-h-10 min-w-10 items-center hover:text-accent" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a className="inline-flex min-h-10 min-w-10 items-center hover:text-accent" href={profile.cv}>CV</a></li>
+            <li className="flex min-h-10 items-center">{EMAIL}</li>
           </ul>
           <p className="mt-6">
             © {new Date().getFullYear()} {profile.name} · Built with <span className="text-accent">Claude Code</span>

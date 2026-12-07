@@ -18,7 +18,7 @@ export default function TechMarquee() {
   return (
     <div
       aria-label="Tech stack"
-      className="marquee group overflow-hidden border-y border-line py-3 [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)]"
+      className="marquee group overflow-hidden border-y border-line py-3"
     >
       <div className="marquee-track flex w-max group-hover:[animation-play-state:paused]">
         <Row />

@@ -89,7 +89,7 @@ export default function ProjectCard({
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative z-10 text-muted hover:text-accent"
+                className="relative z-10 -my-3 inline-block py-3 text-muted hover:text-accent"
               >
                 repo <span aria-hidden>↗</span>
                 <span className="sr-only"> (opens GitHub repository)</span>
