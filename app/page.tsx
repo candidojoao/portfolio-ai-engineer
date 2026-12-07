@@ -41,7 +41,7 @@ export default function Home() {
 
           <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line px-4 pb-24 pt-6 font-mono text-xs text-muted sm:px-8 sm:pb-8 lg:px-0">
             <p>
-              © {new Date().getFullYear()} {profile.name} · Built with <span className="text-accent">Claude Code</span>
+              © {new Date().getFullYear()} {profile.name}
             </p>
             <ul className="flex flex-wrap gap-x-6">
               <li><a className="inline-flex min-h-10 min-w-10 items-center hover:text-accent" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>

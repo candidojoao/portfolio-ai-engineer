@@ -175,9 +175,9 @@ export default function Projects() {
                       onPointerEnter={loadModal}
                       onFocus={loadModal}
                       aria-haspopup="dialog"
-                      className="text-accent transition-colors hover:text-fg"
+                      className="pixel-btn inline-flex min-h-10 items-center gap-2 border border-accent bg-accent px-3 py-1.5 font-mono text-xs font-bold text-bg shadow-[3px_3px_0_#16325f] transition-[transform,box-shadow,background-color,color] duration-150 hover:-translate-y-0.5 hover:bg-[#6aa4ff] hover:shadow-[4px_4px_0_#16325f] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#16325f] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
-                      details ▸
+                      details <span aria-hidden>▸</span>
                     </button>
                   </span>
                 </div>

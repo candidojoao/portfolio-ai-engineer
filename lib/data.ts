@@ -1,4 +1,4 @@
-export const EMAIL = "EMAIL_PLACEHOLDER";
+export const EMAIL = "joaopcandidocosta@gmail.com";
 
 // TODO: set the real domain after deploying (used for canonical URL, Open Graph, robots and sitemap).
 export const SITE_URL = "https://example.com";
@@ -82,6 +82,7 @@ export const projects: Project[] = [
     label: "MCP",
     blurb: "An MCP server that connects Claude to Studeo — read-and-download only, on purpose.",
     result: "MVP, read-and-download only, by design.",
+    href: "https://github.com/candidojoao/mcp-studeo",
     status: "mvp",
   },
   {

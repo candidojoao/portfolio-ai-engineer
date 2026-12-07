@@ -575,10 +575,11 @@ export default function StudeoDesk() {
   const ledOn = reduced || tick % 6 !== 5;
 
   return (
-    <div id="studeo-desk" className="w-full bg-[#04070b]">
+    <div id="studeo-desk" className="flex h-full w-full flex-col items-center justify-center bg-[#04070b]">
       <svg
         viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-        className="h-auto w-full"
+        preserveAspectRatio="xMidYMid meet"
+        className="h-auto max-h-full w-full max-w-full object-contain"
         style={{ imageRendering: "pixelated" }}
         role="img"
         aria-label="A tired pixel smiley studies at an old computer and asks Claude about deadlines and materials. Claude only reads and downloads — it never does the coursework."
@@ -593,7 +594,7 @@ export default function StudeoDesk() {
           <Sprite rows={steamRows} x={SPRITE_X} y={SPRITE_Y} />
         </g>
 
-        {!compact && <Bubble x={200} y={6} text={qText} label="you" w={280} />}
+        {!compact && <Bubble x={200} y={14} text={qText} label="you" w={280} />}
         {!compact && aText && <Bubble x={350} y={58} text={aText} label="claude" accent w={230} />}
       </svg>
       {compact && (
